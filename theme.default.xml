@@ -1,0 +1,20 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <include>./lang/en.xml</include>
+
+  <include>./variables.xml</include>
+  <include>./settings.xml</include>
+
+  <!-- Commons -->
+  <include>./global.xml</include>
+  <include>./menu.xml</include>
+  <include>./screen.xml</include>
+  <include>./system.xml</include>
+
+  <!-- Gamelist views -->
+  <include>./basic.xml</include>
+  <include>./detailed.xml</include>
+  <include>./video.xml</include>
+  <include>./grid.xml</include>
+</theme>

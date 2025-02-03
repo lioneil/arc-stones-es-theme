@@ -1,0 +1,42 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <!-- system theme -->
+  <!-- TODO: system theme -->
+  <subset name="system.theme" default="dark" displayName="System Theme">
+    <include name="dark" displayName="Dark">./settings/theme/dark.xml</include>
+    <include name="light" displayName="Light">./settings/theme/light.xml</include>
+  </subset>
+
+  <!-- accent colors -->
+  <subset name="colorset" default="oldgold" displayName="Accent Color">
+    <include name="oldgold" displayName="Old Gold">./settings/colorsets/oldgold.xml</include>
+    <include name="red" displayName="Red">./settings/colorsets/red.xml</include>
+    <include name="blue" displayName="Blue">./settings/colorsets/blue.xml</include>
+    <include name="yellow" displayName="Yellow">./settings/colorsets/yellow.xml</include>
+    <include name="green" displayName="Green">./settings/colorsets/green.xml</include>
+    <include name="pink" displayName="Pink">./settings/colorsets/pink.xml</include>
+    <include name="gray" displayName="Gray">./settings/colorsets/gray.xml</include>
+    <include name="white" displayName="White">./settings/colorsets/white.xml</include>
+  </subset>
+
+  <!-- carousel settings -->
+  <subset name="carousel.style" displayName="System Carousel Style">
+    <include name="simple" displayName="Logos only">./settings/carousel/simple.xml</include>
+    <include name="lineart" displayName="Logos and Lineart">./settings/carousel/lineart.xml</include>
+    <!-- TODO: artwork -->
+    <include name="artwork" displayName="Logos and Artwork">./settings/carousel/artwork.xml</include>
+    <include name="text" displayName="Text and Lineart">./settings/carousel/text.xml</include>
+  </subset>
+
+  <!-- media settings -->
+  <subset name="metadata.poster" default="square" displayName="Media Poster">
+    <include name="rectangle" displayName="Rectangle">./settings/metadata/poster.rectangle.xml</include>
+    <include name="square" displayName="Square">./settings/metadata/poster.square.xml</include>
+  </subset>
+
+  <!-- metadata settings -->
+  <subset name="metadata.shown" displayName="Game Metadata">
+    <include name="hide" displayName="Off">./settings/metadata/hide.xml</include>
+  </subset>
+</theme>

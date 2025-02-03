@@ -1,0 +1,86 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="menu">
+    <menuBackground name="menubg">
+      <color>${themeMenuBackgroundColor}</color>
+      <cornerSize>32 32</cornerSize>
+      <path>./assets/menu/frame.png</path>
+      <scrollbarColor>96969620</scrollbarColor>
+      <scrollbarCorner>0.49</scrollbarCorner>
+      <scrollbarSize>0.003</scrollbarSize>
+      <scrollbarAlignment>innerright</scrollbarAlignment>
+    </menuBackground>
+
+    <menuText name="menutitle">
+      <fontPath>${themeFontFamily}</fontPath>
+      <fontSize>${themeFontSizeMenuTitle}</fontSize>
+      <color>${themeMenuTextColor}</color>
+    </menuText>
+
+    <menuTextSmall name="menutextsmall">
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <fontSize>${themeFontSizeMenuTextSmall}</fontSize>
+      <color>${themeTextMutedColor}</color>
+    </menuTextSmall>
+
+    <menuText name="menutext">
+      <fontSize>${themeFontSizeMenuText}</fontSize>
+      <forceUppercase>0</forceUppercase>
+      <color>${themeMenuTextColor}</color>
+      <selectedColor>${themeMenuSelectedColor}</selectedColor>
+      <selectorColor>${themeMenuSelectorColor}</selectorColor>
+      <selectorColorEnd>${themeMenuSelectorColor}</selectorColorEnd>
+      <separatorColor>00000000</separatorColor>
+      <selectorGradientType>horizontal</selectorGradientType>
+    </menuText>
+
+    <menuIcons name="menuicons">
+      <iconBrightnessctl>./assets/icons/brightness.png</iconBrightnessctl>
+      <iconKodi>./assets/icons/Kodi.png</iconKodi>
+      <iconSystem>./assets/icons/System.png</iconSystem>
+      <iconUpdates>./assets/icons/Updates.png</iconUpdates>
+      <iconGames>./assets/icons/Games.png</iconGames>
+      <iconControllers>./assets/icons/Controllers.png</iconControllers>
+      <iconUI>./assets/icons/UI.png</iconUI>
+      <iconSound>./assets/icons/Sound.png</iconSound>
+      <iconNetwork>./assets/icons/Network.png</iconNetwork>
+      <iconPlanemode>./assets/icons/Planemode.png</iconPlanemode>
+      <iconScraper>./assets/icons/Scraper.png</iconScraper>
+      <iconAdvanced>./assets/icons/Advanced.png</iconAdvanced>
+      <iconQuit>./assets/icons/Quit.png</iconQuit>
+      <iconRestart>./assets/icons/Restart.png</iconRestart>
+      <iconShutdown>./assets/icons/Shutdown.png</iconShutdown>
+      <iconFastShutdown>./assets/icons/Fastshutdown.png</iconFastShutdown>
+      <iconRetroachievements>./assets/icons/Contest.png</iconRetroachievements>
+      <iconManual>./assets/icons/Manual.png</iconManual>
+    </menuIcons>
+
+    <menuGroup name="menugroup">
+      <fontPath>${themeFontFamily}</fontPath>
+      <fontSize>${themeFontSizeOverline}</fontSize>
+      <color>${themeTextMutedColor}80</color>
+      <backgroundColor>00000000</backgroundColor>
+      <lineSpacing>2.5</lineSpacing>
+    </menuGroup>
+
+    <menuText name="menufooter">
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <fontSize>${themeFontSizeMenuTextSmall}</fontSize>
+      <color>${themeTextColor}80</color>
+    </menuText>
+
+    <menuTextEdit name="menutextedit">
+      <inactive>./assets/menu/textinput_ninepatch.png</inactive>
+      <active>./assets/menu/textinput_ninepatch_active.png</active>
+    </menuTextEdit>
+
+    <menuButton name="menubutton">
+      <path>./assets/menu/button.png</path>
+      <filledPath>./assets/menu/button_filled.png</filledPath>
+      <cornerSize>8 8</cornerSize>
+      <selectorColor>FFFFFF</selectorColor>
+      <selectorColorEnd>FFFFFF</selectorColorEnd>
+    </menuButton>
+  </view>
+</theme>

@@ -1,0 +1,11 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="grid">
+    <imagegrid name="gamegrid">
+      <imageSource>thumbnail</imageSource>
+      <autoLayout>1 4</autoLayout>
+      <scrollDirection>vertical</scrollDirection>
+    </imagegrid>
+  </view>
+</theme>

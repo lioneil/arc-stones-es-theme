@@ -1,0 +1,18 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="basic">
+    <image name="lineart" extra="true">
+      <path>./assets/lineart/${system.theme}.svg</path>
+      <color>${themeMainColor}</color>
+      <rotation>0</rotation>
+      <origin>0 0.5</origin>
+      <pos>0.55 0.45</pos>
+      <size>0.40 0</size>
+    </image>
+
+    <textlist name="gamelist">
+      <size>0.985 0.70</size>
+    </textlist>
+  </view>
+</theme>

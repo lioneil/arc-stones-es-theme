@@ -1,0 +1,9 @@
+<theme>
+  <formatVersion>7</formatVersion>
+  <variables>
+    <!-- <themeMainColor>17569B</themeMainColor> -->
+    <themeMainColor>214395</themeMainColor>
+    <themeMenuSelectorColor>214395</themeMenuSelectorColor>
+    <themeMenuSelectedColor>FFFFFF</themeMenuSelectedColor>
+  </variables>
+</theme>

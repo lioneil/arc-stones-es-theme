@@ -1,0 +1,7 @@
+<theme>
+  <formatVersion>7</formatVersion>
+  <variables>
+    <systemBackgroundColor>fafafa</systemBackgroundColor>
+    <systemBackgroundImage>./assets/backgrounds/grid.light.png</systemBackgroundImage>
+  </variables>
+</theme>

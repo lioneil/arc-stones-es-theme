@@ -1,0 +1,18 @@
+<theme>
+  <formatVersion>7</formatVersion>
+  <include>./logo.xml</include>
+
+  <view name="system">
+    <image name="lineart" extra="true">
+      <visible>false</visible>
+    </image>
+
+    <carousel name="systemcarousel">
+      <pos>0 0.25</pos>
+    </carousel>
+
+    <text name="systemInfo">
+      <pos>0 0.60</pos>
+    </text>
+  </view>
+</theme>

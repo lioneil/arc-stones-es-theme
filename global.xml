@@ -1,0 +1,90 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="system, basic, detailed, video, grid">
+    <textlist name="gamelist">
+      <fontPath>${themeFontFamily}</fontPath>
+      <fontSize>${themeFontSizeTextlist}</fontSize>
+      <forceUppercase>0</forceUppercase>
+      <alignment>center</alignment>
+      <horizontalMargin>0</horizontalMargin>
+      <selectorColor>00000000</selectorColor>
+      <selectedColor>${themeMainColor}</selectedColor>
+      <primaryColor>${themeTextMutedColor}</primaryColor>
+      <secondaryColor>${themeTextMutedColor}</secondaryColor>
+      <scrollSound>${themeSoundScroll}</scrollSound>
+    </textlist>
+
+    <helpsystem name="help">
+      <origin>0.5 0</origin>
+      <pos>0.50 0.95</pos>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+      <textColor>${themeTextMutedColor}</textColor>
+      <iconColor>${themeTextMutedColor}</iconColor>
+    </helpsystem>
+  </view>
+
+  <view name="system">
+    <helpsystem name="help">
+      <pos>0.50 1.5</pos>
+    </helpsystem>
+
+    <image name="staticBackground">
+      <visible>false</visible>
+    </image>
+
+    <image name="custom.background" extra="true">
+      <color>${systemBackgroundColor}</color>
+      <path>${systemBackgroundImage}</path>
+      <size>1 1</size>
+      <origin>0 0</origin>
+      <tile>true</tile>
+      <pos>0 0</pos>
+      <zIndex>1</zIndex>
+    </image>
+  </view>
+
+  <view name="basic, detailed, video, grid">
+    <image name="background">
+      <color>${systemBackgroundColor}</color>
+      <path>${systemBackgroundImage}</path>
+      <size>1 1</size>
+      <origin>0 0</origin>
+      <tile>true</tile>
+      <pos>0 0</pos>
+    </image>
+
+    <image name="logo">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.015 0.075</pos>
+      <maxSize>0.45 0.10</maxSize>
+      <zIndex>10</zIndex>
+    </image>
+
+    <text name="logoText">
+      <text>${system.fullName}</text>
+      <forceUppercase>1</forceUppercase>
+      <alignment>left</alignment>
+      <fontPath>${themeFontFamily}</fontPath>
+      <fontSize>${themeFontSizeHeadingTitle}</fontSize>
+      <color>${themeTextColor}</color>
+      <origin>0 0</origin>
+      <pos>0.015 0.065</pos>
+    </text>
+
+    <textlist name="gamelist">
+      <forceUppercase>0</forceUppercase>
+      <alignment>left</alignment>
+      <origin>0 0</origin>
+      <pos>0 0.20</pos>
+      <padding>0.25</padding>
+      <size>0.50 0.70</size>
+      <horizontalMargin>0.015</horizontalMargin>
+      <scrollbarColor>${themeTextMutedColor}40</scrollbarColor>
+      <scrollbarCorner>0.49</scrollbarCorner>
+      <scrollbarSize>0.0065</scrollbarSize>
+      <scrollbarAlignment>innerright</scrollbarAlignment>
+    </textlist>
+  </view>
+</theme>

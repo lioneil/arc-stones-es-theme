@@ -1,0 +1,74 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="detailed">
+    <image name="header" extra="true">
+      <visible>false</visible>
+      <path>${themeWhiteBackground}</path>
+      <color>00000060</color>
+      <origin>0 0</origin>
+      <pos>0 0</pos>
+      <tile>true</tile>
+      <size>1 0.070</size>
+      <zIndex>6</zIndex>
+    </image>
+
+    <image if="${global.help}" name="footer" extra="true">
+      <visible>false</visible>
+      <path>${themeWhiteBackground}</path>
+      <color>00000088</color>
+      <origin>0 1</origin>
+      <pos>0 1</pos>
+      <tile>true</tile>
+      <size>1 0.070</size>
+      <zIndex>6</zIndex>
+    </image>
+
+    <image name="listcard" extra="true">
+      <path>${systemBackgroundImage}</path>
+      <color>${systemBackgroundColor}</color>
+      <origin>0 0</origin>
+      <pos>0 0</pos>
+      <tile>true</tile>
+      <size>0.525 1</size>
+      <zIndex>5</zIndex>
+    </image>
+
+    <textlist name="gamelist">
+      <size>0.520 0.70</size>
+    </textlist>
+
+    <image name="md_image">
+      <origin>0.5 0</origin>
+      <pos>0.775 0</pos>
+      <maxSize>0.55 1</maxSize>
+      <zIndex>2</zIndex>
+    </image>
+
+    <text name="
+      md_lbl_developer,
+      md_lbl_publisher,
+      md_lbl_lastplayed,
+      md_lbl_playcount,
+      md_lbl_players,
+      md_lbl_releasedate
+    ">
+      <visible>false</visible>
+    </text>
+    <text name="
+      md_genre,
+      md_developer,
+      md_publisher,
+      md_lastplayed,
+      md_players
+    ">
+      <visible>false</visible>
+    </text>
+    <datetime name="
+      md_releasedate,
+      md_lastplayed
+    ">
+      <visible>false</visible>
+    </datetime>
+  </view>
+</theme>

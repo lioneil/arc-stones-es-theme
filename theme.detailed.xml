@@ -1,0 +1,4 @@
+<theme defaultView="detailed">
+  <formatVersion>7</formatVersion>
+  <include>./theme.default.xml</include>
+</theme>

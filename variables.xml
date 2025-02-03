@@ -1,0 +1,30 @@
+<theme>
+  <formatVersion>7</formatVersion>
+  <variables>
+    <!-- Images -->
+    <themeWhiteBackground>./assets/backgrounds/white.png</themeWhiteBackground>
+
+    <!-- Font family and sizes -->
+    <themeFontFamily>./assets/fonts/Cabin-Bold.ttf</themeFontFamily>
+    <themeFontFamilyRegular>./assets/fonts/Cabin-Regular.ttf</themeFontFamilyRegular>
+    <themeFontSizeTitle>0.050</themeFontSizeTitle>
+    <themeFontSizeHeadingTitle>0.062</themeFontSizeHeadingTitle>
+    <themeFontSizeCarouselTitle>0.075</themeFontSizeCarouselTitle>
+    <themeFontSizeTextNormal>0.034</themeFontSizeTextNormal>
+    <themeFontSizeCaption>0.022</themeFontSizeCaption>
+    <themeFontSizeHelpText>0.022</themeFontSizeHelpText>
+    <themeFontSizeOverline>0.020</themeFontSizeOverline>
+
+    <!-- Game & Text list -->
+    <themeFontSizeTextlist>0.028</themeFontSizeTextlist>
+    <themeFontSizeMediaName>0.032</themeFontSizeMediaName>
+
+    <!-- Sounds -->
+    <themeSoundScroll>./assets/sounds/scroll.wav</themeSoundScroll>
+
+    <!-- Default font sizes -->
+    <themeFontSizeMenuTitle>0.036</themeFontSizeMenuTitle>
+    <themeFontSizeMenuText>0.034</themeFontSizeMenuText>
+    <themeFontSizeMenuTextSmall>0.026</themeFontSizeMenuTextSmall>
+  </variables>
+</theme>

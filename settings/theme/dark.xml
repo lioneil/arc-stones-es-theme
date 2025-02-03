@@ -1,0 +1,21 @@
+<theme>
+  <formatVersion>7</formatVersion>
+  <variables>
+    <!-- System background -->
+    <systemBackgroundColor>1A1A1A</systemBackgroundColor>
+
+    <!-- Text colors -->
+    <themeTextColor>FFFFFF</themeTextColor>
+    <themeTextMutedColor>777777</themeTextMutedColor>
+
+    <!-- System menu settings -->
+    <themeMenuBackgroundColor>1A1A1A</themeMenuBackgroundColor>
+    <themeMenuTextColor>FFFFFF75</themeMenuTextColor>
+  </variables>
+
+  <!-- background -->
+  <subset name="system.background" default="solid" displayName="Background">
+    <include name="solid" displayName="Solid">./../background/solid.xml</include>
+    <include name="grid" displayName="Grid">./../background/grid.xml</include>
+  </subset>
+</theme>

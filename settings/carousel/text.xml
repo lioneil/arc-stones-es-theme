@@ -1,0 +1,30 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="system">
+    <image name="lineart" extra="true">
+      <visible>true</visible>
+    </image>
+
+    <!-- this will Enable logoText -->
+    <image name="logo">
+      <path>./../../assets/collections/logos/${system.theme}-disabled.svg</path>
+      <path>./../../assets/collections/logos/${system.theme}-disabled.png</path>
+      <size>0.60 0.60</size>
+      <linearSmooth>true</linearSmooth>
+    </image>
+
+    <image name="logo" if="{system.collection}">
+      <path>./../../assets/collections/logos/${system.theme}-disabled.png</path>
+      <path>./../../assets/collections/logos/${system.theme}-disabled.svg</path>
+    </image>
+
+    <carousel name="systemcarousel">
+      <pos>0 0.5</pos>
+    </carousel>
+
+    <text name="systemInfo">
+      <pos>0 0.85</pos>
+    </text>
+  </view>
+</theme>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+  <formatVersion>7</formatVersion>
+  <variables>
+    <themeMainColor>ED1E24</themeMainColor>
+    <themeMenuSelectorColor>ED1E24</themeMenuSelectorColor>
+    <themeMenuSelectedColor>FFFFFF</themeMenuSelectedColor>
+  </variables>
+</theme>

@@ -1,0 +1,82 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="grid">
+    <text name="md_name">
+      <visible>true</visible>
+      <origin>0 1</origin>
+      <size>0.8 ${themeFontSizeMediaName}</size>
+      <fontPath>${themeFontFamily}</fontPath>
+      <color>${themeTextColor}</color>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeMediaName}</fontSize>
+    </text>
+
+    <datetime name="md_releasedate">
+      <visible>true</visible>
+      <format>%Y</format>
+      <origin>0 1</origin>
+      <size>0.5 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </datetime>
+
+    <text name="md_separator" extra="true">
+      <visible>false</visible>
+      <text>●</text>
+      <size>0.0.15 0.015</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>0.010</fontSize>
+    </text>
+
+    <text name="md_genre">
+      <visible>true</visible>
+      <origin>0 1</origin>
+      <size>0.5 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+
+    <imagegrid name="gamegrid">
+      <margin>0.005 0.010</margin>
+      <padding>0.015 0.015</padding>
+      <autoLayoutSelectedZoom>1</autoLayoutSelectedZoom>
+      <scrollDirection>horizontal</scrollDirection>
+      <scrollLoop>true</scrollLoop>
+      <centerSelection>false</centerSelection>
+      <animate>true</animate>
+      <animateSelection>false</animateSelection>
+      <scrollSound>${themeSoundScroll}</scrollSound>
+    </imagegrid>
+
+    <text name="gridtile">
+      <visible>false</visible>
+      <color>${themeTextColor}80</color>
+      <backgroundColor>00000000</backgroundColor>
+      <singleLineScroll>true</singleLineScroll>
+      <fontPath>${themeFontFamily}</fontPath>
+      <fontSize>${themeFontSizeMenuText}</fontSize>
+      <alignment>left</alignment>
+    </text>
+
+    <gridtile name="default">
+      <padding>5 5</padding>
+      <imageColor>A3A3A3</imageColor>
+      <selectionMode>image</selectionMode>
+      <imageSizeMode>minSize</imageSizeMode>
+      <backgroundCornerSize>0 0</backgroundCornerSize>
+      <backgroundColor>${themeTextMutedColor}50</backgroundColor>
+    </gridtile>
+
+    <gridtile name="selected">
+      <imageColor>FFFFFFFF</imageColor>
+      <backgroundColor>${themeMainColor}</backgroundColor>
+    </gridtile>
+  </view>
+</theme>

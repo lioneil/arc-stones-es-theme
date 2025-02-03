@@ -1,0 +1,54 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="screen">
+    <!-- <text name="sample_test" extra="true">
+      <pos>0.50 0.015</pos>
+      <text>test: ${global.architecture}</text>
+      <color>${themeTextColor}</color>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+    <text name="sample_test1" extra="true">
+      <pos>0.50 0.045</pos>
+      <text>test: ${global.ip}</text>
+      <color>${themeTextColor}</color>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text> -->
+
+    <controllerActivity name="controllerActivity">
+      <pos>0.0950 0.020</pos>
+      <size>0.040 0.033</size>
+      <color>${themeTextColor}80</color>
+      <imagePath>./assets/icons/gamepad.svg</imagePath>
+      <gunPath>./assets/icons/gun.svg</gunPath>
+      <wheelPath>./assets/icons/wheel.svg</wheelPath>
+      <activityColor>${themeMainColor}50</activityColor>
+      <hotkeyColor>${themeMainColor}</hotkeyColor>
+    </controllerActivity>
+
+    <text name="clock">
+      <pos>0.015</pos>
+      <color>${themeTextColor}80</color>
+      <fontSize>0.024</fontSize>
+      <size>0.075 0.040</size>
+      <alignment>left</alignment>
+      <verticalAlignment>center</verticalAlignment>
+    </text>
+
+    <batteryIndicator name="batteryIndicator">
+      <pos>0.95 0.015</pos>
+      <fontSize>0.024</fontSize>
+      <size>0.035 0.040</size>
+      <horizontalAlignment>right</horizontalAlignment>
+      <incharge>./assets/battery/charging.svg</incharge>
+      <full>./assets/battery/full.svg</full>
+      <at75>./assets/battery/75.svg</at75>
+      <at50>./assets/battery/50.svg</at50>
+      <at25>./assets/battery/25.svg</at25>
+      <empty>./assets/battery/empty.svg</empty>
+      <networkIcon>./assets/icons/Wi-Fi.png</networkIcon>
+      <planemodeIcon>./assets/icons/Planemode.png</planemodeIcon>
+      <color>${themeTextColor}80</color>
+    </batteryIndicator>
+  </view>
+</theme>

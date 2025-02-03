@@ -1,0 +1,48 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="system">
+    <image name="lineart" extra="true">
+      <tile>false</tile>
+      <pos>0.5 0.35</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>0.65 0.65</maxSize>
+      <path>./assets/lineart/default.svg</path>
+      <path>./assets/lineart/${system.theme}.png</path>
+      <path>./assets/lineart/${system.theme}.svg</path>
+      <color>${themeMainColor}90</color>
+      <zIndex>20</zIndex>
+      <linearSmooth>true</linearSmooth>
+    </image>
+
+    <text name="logoText">
+      <fontPath>${themeFontFamily}</fontPath>
+      <color>${themeMainColor}</color>
+      <fontSize>${themeFontSizeCarouselTitle}</fontSize>
+      <forceUppercase>1</forceUppercase>
+    </text>
+
+    <image name="logo">
+      <size>0.60 0.60</size>
+      <linearSmooth>true</linearSmooth>
+    </image>
+
+    <carousel name="systemcarousel">
+      <type>horizontal</type>
+      <size>1 0.5</size>
+      <color>FFFFFF00</color>
+      <colorEnd>FFFFFF00</colorEnd>
+      <logoSize>0.25 0.085</logoSize>
+      <logoScale>2.5</logoScale>
+      <maxLogoCount>2</maxLogoCount>
+      <scrollSound>${themeSoundScroll}</scrollSound>
+    </carousel>
+
+    <text name="systemInfo">
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <backgroundColor>00000000</backgroundColor>
+      <fontSize>${themeFontSizeCaption}</fontSize>
+    </text>
+  </view>
+</theme>
