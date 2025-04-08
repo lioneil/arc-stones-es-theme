@@ -5,8 +5,8 @@ Arcstones (or ARC-STONES) is acronym for ARC-S Theme ON EmulationStation, sugges
 TODO:
 
 - See TODOs in the xml files
-- Optimize svgs, get them from es-theme-carbon-master, run the show empty systems
 - menu border radius
 - splashscreens
 - square poster
 - all games grid
+- Detailed view

@@ -5,6 +5,7 @@
   <view name="system">
     <image name="lineart" extra="true">
       <visible>true</visible>
+      <color>${themeMainColor}20</color>
     </image>
 
     <carousel name="systemcarousel">
