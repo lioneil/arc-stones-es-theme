@@ -5,7 +5,7 @@
     <textlist name="gamelist">
       <fontPath>${themeFontFamily}</fontPath>
       <fontSize>${themeFontSizeTextlist}</fontSize>
-      <forceUppercase>0</forceUppercase>
+      <forceUppercase>false</forceUppercase>
       <alignment>center</alignment>
       <horizontalMargin>0</horizontalMargin>
       <selectorColor>00000000</selectorColor>
