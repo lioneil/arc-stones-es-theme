@@ -5,7 +5,6 @@
     <textlist name="gamelist">
       <fontPath>${themeFontFamily}</fontPath>
       <fontSize>${themeFontSizeTextlist}</fontSize>
-      <forceUppercase>false</forceUppercase>
       <alignment>center</alignment>
       <horizontalMargin>0</horizontalMargin>
       <selectorColor>00000000</selectorColor>
@@ -64,7 +63,6 @@
 
     <text name="logoText">
       <text>${system.fullName}</text>
-      <forceUppercase>1</forceUppercase>
       <alignment>left</alignment>
       <fontPath>${themeFontFamily}</fontPath>
       <fontSize>${themeFontSizeHeadingTitle}</fontSize>
@@ -74,7 +72,6 @@
     </text>
 
     <textlist name="gamelist">
-      <forceUppercase>0</forceUppercase>
       <alignment>left</alignment>
       <origin>0 0</origin>
       <pos>0 0.20</pos>

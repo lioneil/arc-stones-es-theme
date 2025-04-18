@@ -53,7 +53,6 @@
       <color>${themeTextColor}</color>
       <fontPath>./../assets/fonts/Cabin-Bold.ttf</fontPath>
       <fontSize>${themeFontSizeHeadingTitle}</fontSize>
-      <forceUppercase>1</forceUppercase>
     </text>
   </view>
 </theme>

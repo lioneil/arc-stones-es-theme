@@ -26,7 +26,6 @@
 
     <menuText name="menutext">
       <fontSize>${themeFontSizeMenuText}</fontSize>
-      <forceUppercase>false</forceUppercase>
       <color>${themeMenuTextColor}</color>
       <selectedColor>${themeMenuSelectedColor}</selectedColor>
       <selectorColor>${themeMenuSelectorColor}</selectorColor>

@@ -36,7 +36,6 @@
 
     <textlist name="gamelist">
       <size>0.520 0.70</size>
-      <forceUppercase>false</forceUppercase>
     </textlist>
 
     <image name="md_image">
