@@ -1,0 +1,48 @@
+<theme defaultView="detailed">
+  <formatVersion>7</formatVersion>
+  <include>./../theme.detailed.xml</include>
+
+  <view name="detailed">
+    <image name="md_image">
+      <backgroundColor>00000000</backgroundColor>
+    </image>
+
+    <text name="md_name">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <size>0.75 0.068</size>
+      <pos>0.545 0.61</pos>
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <fontSize>${themeFontSizeTextNormal}</fontSize>
+      <color>${themeTextMutedColor}</color>
+    </text>
+
+    <text name="md_description">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.545 0.69</pos>
+      <size>0.44 0.24</size>
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <fontSize>${themeFontSizeTextNormal}</fontSize>
+      <color>${themeTextMutedColor}</color>
+      <alignment>left</alignment>
+      <verticalAlignment>top</verticalAlignment>
+      <lineSpacing>1.4</lineSpacing>
+      <autoScroll>vertical</autoScroll>
+      <autoScrollDelay>2000</autoScrollDelay>
+      <autoScrollSpeed>50</autoScrollSpeed>
+    </text>
+
+    <image name="logo">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.015 0.075</pos>
+      <maxSize>0.45 1</maxSize>
+      <zIndex>10</zIndex>
+    </image>
+
+    <rating name="md_rating">
+      <visible>false</visible>
+    </rating>
+  </view>
+</theme>
