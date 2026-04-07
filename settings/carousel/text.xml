@@ -8,15 +8,15 @@
 
     <!-- this will Enable logoText -->
     <image name="logo">
-      <path>./../../assets/collections/logos/${system.theme}-disabled.svg</path>
-      <path>./../../assets/collections/logos/${system.theme}-disabled.png</path>
+      <path>./../../assets/systems/${system.theme}-disabled.svg</path>
+      <path>./../../assets/systems/${system.theme}-disabled.png</path>
       <size>0.60 0.60</size>
       <linearSmooth>true</linearSmooth>
     </image>
 
     <image name="logo" if="{system.collection}">
-      <path>./../../assets/collections/logos/${system.theme}-disabled.png</path>
-      <path>./../../assets/collections/logos/${system.theme}-disabled.svg</path>
+      <path>./../../assets/systems/${system.theme}-disabled.png</path>
+      <path>./../../assets/systems/${system.theme}-disabled.svg</path>
     </image>
 
     <carousel name="systemcarousel">

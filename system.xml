@@ -23,6 +23,7 @@
     </text>
 
     <image name="logo">
+      <path>./assets/systems/${system.theme}.svg</path>
       <size>0.60 0.60</size>
       <linearSmooth>true</linearSmooth>
     </image>
@@ -39,6 +40,8 @@
     </carousel>
 
     <text name="systemInfo">
+      <pos>0.5 0.75</pos>
+      <origin>0.5 0.5</origin>
       <color>${themeTextMutedColor}</color>
       <fontPath>${themeFontFamily}</fontPath>
       <backgroundColor>00000000</backgroundColor>

@@ -2,6 +2,15 @@
   <formatVersion>7</formatVersion>
 
   <view name="grid">
+    <image name="logo">
+      <visible>true</visible>
+      <path>./assets/systems/${system.theme}.svg</path>
+      <path>./assets/systems/${system.theme}.png</path>
+      <origin>0.5 0</origin>
+      <pos>0.50 0.015</pos>
+      <maxSize>0.70 0.165</maxSize>
+    </image>
+
     <text name="md_name">
       <visible>true</visible>
       <origin>0 1</origin>
@@ -24,7 +33,7 @@
     </datetime>
 
     <text name="md_separator" extra="true">
-      <visible>false</visible>
+      <visible>true</visible>
       <text>●</text>
       <size>0.0.15 0.015</size>
       <color>${themeTextMutedColor}</color>

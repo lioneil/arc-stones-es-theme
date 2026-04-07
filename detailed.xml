@@ -13,6 +13,12 @@
       <zIndex>6</zIndex>
     </image>
 
+    <image name="logo">
+      <origin>0 0</origin>
+      <pos>0.015 0.075</pos>
+      <zIndex>10</zIndex>
+    </image>
+
     <image if="${global.help}" name="footer" extra="true">
       <visible>false</visible>
       <path>${themeWhiteBackground}</path>

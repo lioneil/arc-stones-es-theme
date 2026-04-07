@@ -59,6 +59,9 @@
       <pos>0.015 0.075</pos>
       <maxSize>0.45 0.10</maxSize>
       <zIndex>10</zIndex>
+      <path>./${system.theme}/marquee.svg</path>
+      <path>./${system.theme}/marquee.png</path>
+      <path>./assets/systems/${system.theme}.svg</path>
     </image>
 
     <text name="logoText">

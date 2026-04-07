@@ -1,5 +1,5 @@
 <theme>
-  <formatVersion>6</formatVersion>
+  <formatVersion>7</formatVersion>
   <include>./theme.xml</include>
 
   <view name="basic">
@@ -15,9 +15,8 @@
 
   <view name="grid">
     <image name="logo">
-      <!-- <origin>0.5 0</origin> -->
-      <!-- <pos>0.50 0.015</pos> -->
-      <pos>0.015 0.015</pos>
+      <origin>0.5 0</origin>
+      <pos>0.50 0.015</pos>
       <maxSize>0.70 0.165</maxSize>
     </image>
   </view>
@@ -29,9 +28,19 @@
     </image>
   </view>
 
+  <view name="detailed">
+    <image name="logo">
+      <origin>0 0</origin>
+      <pos>0.015 0.075</pos>
+      <zIndex>10</zIndex>
+    </image>
+  </view>
+
   <view name="system, basic, detailed, video, grid">
     <image name="logo">
+      <path>./${system.theme}/marquee.svg</path>
       <path>./${system.theme}/marquee.png</path>
+      <path>./assets/systems/${system.theme}.svg</path>
     </image>
   </view>
 </theme>
