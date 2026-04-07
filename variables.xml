@@ -23,7 +23,7 @@
     <themeSoundScroll>./assets/sounds/scroll.wav</themeSoundScroll>
 
     <!-- Default font sizes -->
-    <themeFontSizeMenuTitle>0.036</themeFontSizeMenuTitle>
+    <themeFontSizeMenuTitle>0.028</themeFontSizeMenuTitle>
     <themeFontSizeMenuText>0.034</themeFontSizeMenuText>
     <themeFontSizeMenuTextSmall>0.026</themeFontSizeMenuTextSmall>
   </variables>

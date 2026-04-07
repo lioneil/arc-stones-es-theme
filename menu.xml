@@ -16,6 +16,8 @@
       <fontPath>${themeFontFamily}</fontPath>
       <fontSize>${themeFontSizeMenuTitle}</fontSize>
       <color>${themeMenuTextColor}</color>
+      <forceUppercase>false</forceUppercase>
+      <padding>0.015 0.01</padding>
     </menuText>
 
     <menuTextSmall name="menutextsmall">
