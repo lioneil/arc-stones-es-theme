@@ -1,0 +1,4 @@
+<theme defaultView="video">
+  <formatVersion>7</formatVersion>
+  <include>./../theme.default.xml</include>
+</theme>
