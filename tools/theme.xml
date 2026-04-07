@@ -5,6 +5,9 @@
   <view name="detailed">
     <image name="md_image">
       <backgroundColor>00000000</backgroundColor>
+      <pos>0.775 0.02</pos>
+      <maxSize>0.51 0.96</maxSize>
+      <roundCorners>0.02</roundCorners>
     </image>
 
     <text name="md_name">
@@ -12,6 +15,8 @@
       <origin>0 0</origin>
       <size>0.75 0.068</size>
       <pos>0.545 0.61</pos>
+      <alignment>left</alignment>
+      <verticalAlignment>top</verticalAlignment>
       <fontPath>${themeFontFamilyRegular}</fontPath>
       <fontSize>${themeFontSizeTextNormal}</fontSize>
       <color>${themeTextMutedColor}</color>
