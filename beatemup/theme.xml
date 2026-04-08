@@ -1,4 +1,15 @@
 <theme>
   <formatVersion>7</formatVersion>
   <include>./../collection.xml</include>
+
+  <view name="system">
+    <image name="lineart" extra="true">
+      <tile>false</tile>
+      <pos>0.5 0.35</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>0.25 0.25</maxSize>
+      <linearSmooth>false</linearSmooth>
+      <path>./${system.theme}/artwork.alt.png</path>
+    </image>
+  </view>
 </theme>
