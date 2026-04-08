@@ -1,8 +1,6 @@
-<div style="text-align:center;margin:0 auto;display:block;">
-
-![Arcstones](./arcstones.png)
-
-</div>
+<p align="center">
+  <img src="./arcstones.png" alt="Arcstones">
+</p>
 
 # ARC-STONES
 
