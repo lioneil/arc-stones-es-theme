@@ -4,14 +4,13 @@
   <view name="system">
     <image name="lineart" extra="true">
       <tile>false</tile>
-      <pos>0.5 0.35</pos>
+      <pos>0.5 0.40</pos>
       <origin>0.5 0.5</origin>
       <maxSize>0.65 0.65</maxSize>
       <path>./assets/lineart/default.svg</path>
       <path>./${system.theme}/artwork.png</path>
       <path>./assets/lineart/${system.theme}.png</path>
       <path>./assets/lineart/${system.theme}.svg</path>
-      <!-- <color>${themeMainColor}90</color> -->
       <zIndex>20</zIndex>
       <linearSmooth>true</linearSmooth>
     </image>
@@ -31,6 +30,7 @@
 
     <carousel name="systemcarousel">
       <type>horizontal</type>
+      <pos>0 0.45</pos>
       <size>1 0.5</size>
       <color>FFFFFF00</color>
       <colorEnd>FFFFFF00</colorEnd>
@@ -41,7 +41,7 @@
     </carousel>
 
     <text name="systemInfo">
-      <pos>0.5 0.80</pos>
+      <pos>0.5 0.85</pos>
       <origin>0.5 0.5</origin>
       <color>${themeTextMutedColor}</color>
       <fontPath>${themeFontFamily}</fontPath>

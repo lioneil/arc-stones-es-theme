@@ -316,6 +316,11 @@ The input settings can also be done in RetroArch GUI > Configuration > Input.
 Once installation is done, feel free to go into `~/.config/retroarch/overlays/pause/` directory and modify the `.cfg` file to your liking.
 
 
+## Known Issues
+
+- Popup dialogs (e.g. upgrade prompt) have no top padding. The popup reuses `menuBackground` nine-patch styling, which does not support a `padding` property. A fix likely requires adjusting the `frame.png` nine-patch image or a patch to EmulationStation's source.
+
+
 ## Conclusion
 
 Thank you for checking out the theme! :heart:

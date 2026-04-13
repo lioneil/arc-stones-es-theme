@@ -8,9 +8,6 @@
       <path>./${system.theme}/lineart.png</path>
       <path>./${system.theme}/artwork.png</path>
       <rotation>0</rotation>
-      <origin>0.5 0.5</origin>
-      <pos>0.65 0.45</pos>
-      <size>auto 0.65</size>
     </image>
   </view>
 
@@ -18,7 +15,6 @@
     <image name="logo">
       <origin>0.5 0</origin>
       <pos>0.50 0.015</pos>
-      <maxSize>0.70 0.165</maxSize>
     </image>
   </view>
 
@@ -28,14 +24,6 @@
       <path>./${system.theme}/artwork.png</path>
       <!-- <color>transparent</color> -->
       <rotation>0</rotation>
-    </image>
-  </view>
-
-  <view name="detailed">
-    <image name="logo">
-      <origin>0 0</origin>
-      <pos>0.015 0.075</pos>
-      <zIndex>10</zIndex>
     </image>
   </view>
 

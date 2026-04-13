@@ -8,7 +8,7 @@
     </image>
 
     <carousel name="systemcarousel">
-      <pos>0 0.25</pos>
+      <pos>0 0.8</pos>
     </carousel>
 
     <text name="systemInfo">

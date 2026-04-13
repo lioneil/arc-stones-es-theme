@@ -36,5 +36,6 @@
   <!-- metadata settings -->
   <subset name="metadata.shown" displayName="Game Metadata">
     <include name="hide" displayName="Off">./settings/metadata/hide.xml</include>
+    <include name="on" displayName="On"></include>
   </subset>
 </theme>
