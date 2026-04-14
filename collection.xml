@@ -22,7 +22,7 @@
     <image name="lineart" extra="true">
       <path>./${system.theme}/lineart.png</path>
       <path>./${system.theme}/artwork.png</path>
-      <!-- <color>transparent</color> -->
+      <color>FFFFFFFF</color>
       <rotation>0</rotation>
     </image>
   </view>

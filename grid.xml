@@ -3,7 +3,7 @@
 
   <view name="grid">
     <image name="logo">
-      <visible>true</visible>
+      <visible>false</visible>
       <path>./assets/systems/${system.theme}.svg</path>
       <path>./assets/systems/${system.theme}.png</path>
       <origin>0.5 0</origin>
@@ -12,8 +12,7 @@
     </image>
 
     <text name="md_name">
-      <visible>true</visible>
-      <origin>0 1</origin>
+      <origin>0 0</origin>
       <size>0.8 ${themeFontSizeMediaName}</size>
       <fontPath>${themeFontFamily}</fontPath>
       <color>${themeTextColor}</color>
@@ -24,7 +23,7 @@
     <datetime name="md_releasedate">
       <visible>true</visible>
       <format>%Y</format>
-      <origin>0 1</origin>
+      <origin>0 0</origin>
       <size>0.5 auto</size>
       <color>${themeTextMutedColor}</color>
       <fontPath>${themeFontFamily}</fontPath>
@@ -44,7 +43,7 @@
 
     <text name="md_genre">
       <visible>true</visible>
-      <origin>0 1</origin>
+      <origin>0 0</origin>
       <size>0.5 auto</size>
       <color>${themeTextMutedColor}</color>
       <fontPath>${themeFontFamily}</fontPath>
@@ -57,7 +56,7 @@
       <padding>0.015 0.015</padding>
       <autoLayoutSelectedZoom>1</autoLayoutSelectedZoom>
       <scrollDirection>horizontal</scrollDirection>
-      <scrollLoop>true</scrollLoop>
+      <scrollLoop>false</scrollLoop>
       <centerSelection>false</centerSelection>
       <animate>true</animate>
       <animateSelection>false</animateSelection>

@@ -15,6 +15,6 @@
   <!-- Gamelist views -->
   <include>./basic.xml</include>
   <include>./detailed.xml</include>
-  <include>./video.xml</include>
   <include>./grid.xml</include>
+  <include>./video.xml</include>
 </theme>
