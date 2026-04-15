@@ -2,7 +2,7 @@
   <formatVersion>7</formatVersion>
   <variables>
     <!-- System background -->
-    <systemBackgroundColor>E8E8E8</systemBackgroundColor>
+    <systemBackgroundColor>A5A5A5</systemBackgroundColor>
 
     <!-- Text colors -->
     <themeTextColor>333333</themeTextColor>

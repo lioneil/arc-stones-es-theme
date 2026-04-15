@@ -2,6 +2,147 @@
   <formatVersion>7</formatVersion>
 
   <variables>
-    <videoGamelistWidth>0.35</videoGamelistWidth>
+    <videoSidebarWidth>0.30</videoSidebarWidth>
+    <videoContentWidth>0.70</videoContentWidth>
   </variables>
+
+  <view name="video">
+    <image name="logo">
+      <visible>false</visible>
+    </image>
+
+    <!-- Hide labels and metadata we don't need -->
+    <text name="
+      md_lbl_developer,
+      md_lbl_publisher,
+      md_lbl_lastplayed,
+      md_lbl_playcount,
+      md_lbl_players,
+      md_lbl_releasedate
+    ">
+      <visible>false</visible>
+    </text>
+    <text name="md_developer, md_publisher, md_lastplayed, md_players">
+      <visible>false</visible>
+    </text>
+    <datetime name="md_lastplayed">
+      <visible>false</visible>
+    </datetime>
+
+    <!-- Hide the default full-width image -->
+    <image name="md_image">
+      <visible>false</visible>
+    </image>
+
+    <!-- ======================== -->
+    <!-- LEFT: Video + metadata   -->
+    <!-- ======================== -->
+
+    <!-- Video -->
+    <video name="md_video">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0 0</pos>
+      <size>0.65 0.52</size>
+      <maxSize>0.65 0.52</maxSize>
+      <delay>0.25</delay>
+      <default>./assets/video/static.mp4</default>
+      <showSnapshotNoVideo>true</showSnapshotNoVideo>
+      <showSnapshotDelay>true</showSnapshotDelay>
+      <zIndex>3</zIndex>
+      <effect>none</effect>
+    </video>
+
+    <image name="md_marquee">
+      <origin>0.5 0.5</origin>
+      <pos>0.325 0.5</pos>
+      <maxSize>0.60 0.25</maxSize>
+    </image>
+
+    <!-- Game name -->
+    <text name="md_name">
+      <origin>0 0</origin>
+      <pos>0.015 0.73</pos>
+      <size>0.65 ${themeFontSizeMediaName}</size>
+      <fontPath>${themeFontFamily}</fontPath>
+      <color>${themeTextColor}</color>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeMediaName}</fontSize>
+    </text>
+
+    <!-- Release year and genre row -->
+    <datetime name="md_releasedate">
+      <visible>true</visible>
+      <format>%Y</format>
+      <origin>0 0</origin>
+      <pos>0.015 0.77</pos>
+      <size>0.05 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </datetime>
+
+    <text name="md_separator" extra="true">
+      <visible>true</visible>
+      <text>|</text>
+      <pos>0.065 0.77</pos>
+      <size>0.015 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>center</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+
+    <text name="md_genre">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.085 0.77</pos>
+      <size>0.30 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+
+    <!-- Description -->
+    <text name="md_description">
+      <origin>0 0</origin>
+      <pos>0.015 0.81</pos>
+      <size>0.65 0.12</size>
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <color>${themeTextMutedColor}</color>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeCaption}</fontSize>
+    </text>
+
+    <!-- ======================== -->
+    <!-- RIGHT: Textlist sidebar  -->
+    <!-- ======================== -->
+
+    <!-- Sidebar background -->
+    <image name="sidebar-bg" extra="true">
+      <path>${themeWhiteBackground}</path>
+      <color>00000030</color>
+      <origin>0 0</origin>
+      <pos>0.65 0</pos>
+      <tile>true</tile>
+      <size>0.35 1</size>
+      <zIndex>5</zIndex>
+    </image>
+
+    <!-- Textlist aligned right -->
+    <textlist name="gamelist">
+      <alignment>left</alignment>
+      <origin>0 0</origin>
+      <pos>0.65 0.20</pos>
+      <size>0.35 0.70</size>
+      <horizontalMargin>0.015</horizontalMargin>
+      <scrollbarColor>${themeTextMutedColor}40</scrollbarColor>
+      <scrollbarCorner>0.49</scrollbarCorner>
+      <scrollbarSize>0.0065</scrollbarSize>
+      <scrollbarAlignment>innerright</scrollbarAlignment>
+      <zIndex>6</zIndex>
+    </textlist>
+  </view>
 </theme>

@@ -47,27 +47,37 @@
       <backgroundColor>FFFFFFFF</backgroundColor>
       <origin>1 0</origin>
       <pos>1 0</pos>
-      <maxSize>0.55 0.55</maxSize>
+      <size>0.5 auto</size>
       <zIndex>2</zIndex>
     </image>
 
     <image name="main-content-bottom-gradient-container" extra="true">
-      <path>${themeTransparentGradient}</path>
+      <path>./../../assets/backgrounds/transparent-gradient.png</path>
       <color>${systemBackgroundColor}</color>
       <origin>1 0</origin>
       <pos>1 0</pos>
-      <size>0.55 0.55</size>
+      <size>0.5 0.55</size>
+      <tile>false</tile>
+      <zIndex>3</zIndex>
+    </image>
+
+    <image name="main-content-bottom-block-container" extra="true">
+      <path>./../../assets/backgrounds/solid.png</path>
+      <color>${systemBackgroundColor}</color>
+      <origin>1 0</origin>
+      <pos>1 0.54</pos>
+      <size>0.5 0.46</size>
       <tile>false</tile>
       <zIndex>3</zIndex>
     </image>
 
     <image name="main-content-left-gradient-container" extra="true">
-      <path>${themeTransparentGradient}</path>
+      <path>./../../assets/backgrounds/transparent-gradient.png</path>
       <color>${systemBackgroundColor}</color>
       <rotation>90</rotation>
-      <origin>1 0</origin>
-      <pos>1 0</pos>
-      <size>0.65 0.55</size>
+      <origin>0 0</origin>
+      <pos>0.4 0</pos>
+      <size>0.5 0.45</size>
       <tile>false</tile>
       <zIndex>3</zIndex>
     </image>
@@ -80,7 +90,7 @@
       <origin>0 1</origin>
       <pos>0 0.46</pos>
       <size>1 0.48</size>
-      <imageSource>image</imageSource>
+      <imageSource>thumbnail</imageSource>
       <autoLayout>4 1</autoLayout>
       <linearSmooth>true</linearSmooth>
     </imagegrid>

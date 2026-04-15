@@ -49,7 +49,7 @@
 
       <batteryText name="status-battery-text">
         <color>${themeTextColor}80</color>
-        <fontSize>0.028</fontSize>
+        <fontSize>${themeFontSizeHelpText}</fontSize>
         <lineSpacing>1</lineSpacing>
       </batteryText>
 
@@ -73,7 +73,7 @@
 
       <clock name="status-clock">
         <color>${themeTextColor}80</color>
-        <fontSize>0.028</fontSize>
+        <fontSize>${themeFontSizeHelpText}</fontSize>
         <lineSpacing>1</lineSpacing>
       </clock>
     </stackpanel>

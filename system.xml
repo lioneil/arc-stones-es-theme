@@ -11,7 +11,8 @@
       <path>./${system.theme}/artwork.png</path>
       <path>./assets/lineart/${system.theme}.png</path>
       <path>./assets/lineart/${system.theme}.svg</path>
-      <color>${themeMainColor}</color>
+      <path>./assets/artworks/${system.theme}.png</path>
+      <!-- <color>${themeMainColor}</color> -->
       <zIndex>20</zIndex>
       <linearSmooth>true</linearSmooth>
     </image>
