@@ -27,15 +27,16 @@
     <include name="artwork" displayName="Logos and Artwork">./settings/carousel/artwork.xml</include>
   </subset>
 
-  <!-- media settings -->
-  <subset name="metadata.poster" default="square" displayName="Media Poster">
-    <include name="rectangle" displayName="Rectangle">./settings/metadata/poster.rectangle.xml</include>
-    <include name="square" displayName="Square">./settings/metadata/poster.square.xml</include>
+  <!-- metadata settings -->
+  <subset name="metadata.shown" default="on" displayName="Game Metadata">
+    <include name="on" displayName="On">./settings/metadata/shown.poster.rectangle.xml</include>
+    <include name="hide" displayName="Off">./settings/metadata/hidden.poster.rectangle.xml</include>
   </subset>
 
-  <!-- metadata settings -->
-  <subset name="metadata.shown" displayName="Game Metadata">
-    <include name="hide" displayName="Off">./settings/metadata/hide.xml</include>
-    <include name="on" displayName="On"></include>
+  <!-- grid image source -->
+  <subset name="grid.imagesource" default="thumbnail" displayName="Grid Image Source">
+    <include name="thumbnail" displayName="Thumbnail">./settings/grid/imagesource.thumbnail.xml</include>
+    <include name="image" displayName="Image">./settings/grid/imagesource.image.xml</include>
+    <include name="marquee" displayName="Marquee">./settings/grid/imagesource.marquee.xml</include>
   </subset>
 </theme>

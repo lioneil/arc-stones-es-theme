@@ -1,0 +1,54 @@
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <view name="grid">
+    <image name="logo">
+      <visible>true</visible>
+    </image>
+
+    <text name="md_name">
+      <pos>0.015 0.8425</pos>
+    </text>
+
+    <datetime name="md_releasedate">
+      <pos>0.015 0.8925</pos>
+    </datetime>
+
+    <text name="md_separator" extra="true">
+      <pos>0.079 0.8925</pos>
+      <visible>true</visible>
+      <text>|</text>
+    </text>
+
+    <text name="md_genre">
+      <pos>0.079 0.8925</pos>
+    </text>
+
+    <text name="md_description">
+      <visible>false</visible>
+    </text>
+
+    <image name="md_marquee">
+      <visible>false</visible>
+    </image>
+
+    <image name="md_image">
+      <visible>false</visible>
+    </image>
+
+    <image name="md_thumbnail">
+      <visible>false</visible>
+    </image>
+
+    <imagegrid name="gamegrid">
+      <pos>0 0.1825</pos>
+      <size>1 0.65</size>
+      <autoLayout>3 1</autoLayout>
+      <linearSmooth>true</linearSmooth>
+    </imagegrid>
+
+    <gridtile name="default">
+      <size>1</size>
+    </gridtile>
+  </view>
+</theme>

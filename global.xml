@@ -54,7 +54,6 @@
     </image>
 
     <image name="logo">
-      <visible>true</visible>
       <origin>0.5 0</origin>
       <pos>0.50 0.015</pos>
       <maxSize>0.50 0.165</maxSize>

@@ -20,7 +20,6 @@
     </text>
 
     <imagegrid name="gamegrid">
-      <imageSource>thumbnail</imageSource>
       <pos>0 0.17</pos>
       <size>1 0.65</size>
       <autoLayout>4 2</autoLayout>
