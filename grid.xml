@@ -55,7 +55,7 @@
       <padding>0.015 0.015</padding>
       <autoLayoutSelectedZoom>1</autoLayoutSelectedZoom>
       <scrollDirection>horizontal</scrollDirection>
-      <scrollLoop>false</scrollLoop>
+      <scrollLoop>true</scrollLoop>
       <centerSelection>true</centerSelection>
       <animate>true</animate>
       <animateSelection>false</animateSelection>
