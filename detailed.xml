@@ -34,11 +34,6 @@
       <fontPath>${themeFontFamily}</fontPath>
       <alignment>left</alignment>
       <fontSize>${themeFontSizeHelpText}</fontSize>
-      <!-- The video view only refreshes the bindings of extras that have an
-           activation storyboard, so this no-op one keeps the caption current. -->
-      <storyboard event="activate">
-        <animation property="opacity" from="1" to="1" begin="0" duration="1"/>
-      </storyboard>
     </text>
 
     <text name="md_description">
