@@ -109,7 +109,7 @@ find . -name '*.xml' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noou
 python3 dev/check-paths.py
 ```
 
-The first command prints nothing when every XML file is well-formed. The second reports every file referenced from the XML that is missing on disk and exits non-zero if any are. Paths that contain an unresolved `${...}` variable are listed as skipped and do not fail the check.
+The first command prints nothing when every XML file is well-formed. The second reports every file referenced from the XML that is missing on disk and exits non-zero if any are. XML under `dev/` and `docs/` is not checked. Paths that contain an unresolved `${...}` variable are listed as skipped and do not fail the check.
 
 The preview's seed script has its own test. Run it from the repo root:
 

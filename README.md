@@ -358,7 +358,7 @@ Arc Stones is based on [Obsidian](https://github.com/lioneil/obsidian-es-theme-r
 
 **Fonts**
 
-- Cabin by Pablo Impallari (SIL Open Font License 1.1, from Google Fonts).
+- Cabin by Pablo Impallari (SIL Open Font License 1.1). The bold file is the copy bundled in [art-book](https://github.com/anthonycaccese/es-theme-art-book), the regular file the one in Batocera's [Carbon theme](https://github.com/fabricecaruso/es-theme-carbon).
 
 **Trademarks**
 
