@@ -38,6 +38,9 @@ if ! [[ -f "$RETROARCH_CONFIG_FILE" ]]; then
     exit 1
 fi
 
+# Back up the config once per run, before the first edit.
+cp "$RETROARCH_CONFIG_FILE" "${RETROARCH_CONFIG_FILE}.bak"
+
 # ==============================================================================
 # Global Functions
 # ==============================================================================
@@ -71,14 +74,13 @@ install_pause_overlay () {
     # Modify retroarch.cfg to use the pause overlay
     # --------------------------------------------------------------------------
     ACTIVE_PAUSE_OVERLAY_FILE="$PAUSE_OVERLAY_INSTALL_PATH/$overlay/$THEME_NAME-$overlay-pause-overlay.cfg"
-    cp "$RETROARCH_CONFIG_FILE" "${RETROARCH_CONFIG_FILE}.bak"
     echo "Replacing values in $RETROARCH_CONFIG_FILE"
     echo "input_overlay_enable = true"
-    sed -i "/input_overlay_enable/s/=.*/= true/" $RETROARCH_CONFIG_FILE
+    sed -i "/input_overlay_enable/s/=.*/= true/" "$RETROARCH_CONFIG_FILE"
 
     echo "input_overlay = \"$ACTIVE_PAUSE_OVERLAY_FILE\""
-    sed -i "/^# input_overlay /s|# input_overlay =|input_overlay =|" $RETROARCH_CONFIG_FILE
-    sed -i "/^input_overlay /s|=.*|= \"$ACTIVE_PAUSE_OVERLAY_FILE\"|" $RETROARCH_CONFIG_FILE
+    sed -i "/^# input_overlay /s|# input_overlay =|input_overlay =|" "$RETROARCH_CONFIG_FILE"
+    sed -i "/^input_overlay /s|=.*|= \"$ACTIVE_PAUSE_OVERLAY_FILE\"|" "$RETROARCH_CONFIG_FILE"
 
     echo ""
     echo "----------------------------"
