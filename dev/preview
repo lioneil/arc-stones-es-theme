@@ -91,11 +91,8 @@ run() {
   ) &
   watcher_pid=$!
 
-  local tty_flag=()
-  [ -t 0 ] && tty_flag=(-it)
-
   local args=(
-    run --rm --name "$NAME" "${tty_flag[@]}"
+    run --rm --name "$NAME"
     --user "$(id -u):$(id -g)"
     -e "DISPLAY=:$n" -e HOME=/storage
     -v "/tmp/.X11-unix/X$n:/tmp/.X11-unix/X$n"
@@ -107,13 +104,10 @@ run() {
     "$IMAGE"
   )
 
-  if [ -t 0 ]; then
-    docker "${args[@]}" || true
-  else
-    # Background plus wait lets a signal reach the trap while the container runs.
-    docker "${args[@]}" &
-    wait $! || true
-  fi
+  # Background plus wait lets Ctrl+C reach the trap while the container runs.
+  # A container terminal would swallow Ctrl+C and ES would restart instead.
+  docker "${args[@]}" &
+  wait $! || true
 }
 
 is_running() {
