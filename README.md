@@ -83,14 +83,14 @@ The theme exposes these options under EmulationStation's _User Interface Setting
 
 | Option | Choices |
 | --- | --- |
+| Gamelist View Style | Automatic (default, shows the Grid view), Basic, Detailed, Video, Grid (provided by EmulationStation) |
+| Default Grid Size | Automatic (default), other sizes provided by EmulationStation |
 | System Theme | Dark (default), Light |
 | Background | Solid (default), Grid |
 | Accent Color | Old Gold (default), Red, Blue, Yellow, Green, Pink, Gray, White |
 | System Carousel Style | Logos and Artwork (default), Logos only |
-| Game Metadata | On (default), Off |
+| Game Metadata | Off (default), On |
 | Grid Image Source | Thumbnail (default), Image, Marquee |
-| Gamelist View Style | Automatic, Basic, Detailed, Video, Grid (provided by EmulationStation) |
-| Default Grid Size | Provided by EmulationStation |
 
 ![Theme Configuration](./assets/screenshots/settings1.png)
 

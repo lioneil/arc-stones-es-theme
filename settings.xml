@@ -27,9 +27,9 @@
   </subset>
 
   <!-- metadata settings -->
-  <subset name="metadata.shown" default="on" displayName="Game Metadata">
-    <include name="on" displayName="On">./settings/metadata/shown.poster.rectangle.xml</include>
+  <subset name="metadata.shown" default="hide" displayName="Game Metadata">
     <include name="hide" displayName="Off">./settings/metadata/hidden.poster.rectangle.xml</include>
+    <include name="on" displayName="On">./settings/metadata/shown.poster.rectangle.xml</include>
   </subset>
 
   <!-- grid image source -->
