@@ -72,30 +72,14 @@ The Grid view shows box art by default, and the Grid Image Source option switche
       <td> <img src="./assets/screenshots/collection2.png" alt="Grid view 2"> </td>
     </tr>
     <tr>
-      <td> <img src="./assets/screenshots/gamelist-grid-snes.png" alt="Grid view of the Super Nintendo"> </td>
       <td> <img src="./assets/screenshots/gamelist-grid-genesis.png" alt="Grid view of the Genesis"> </td>
-    </tr>
-    <tr>
       <td> <img src="./assets/screenshots/gamelist-grid-collection.png" alt="Grid view of the Darkstalkers collection"> </td>
-      <td> <img src="./assets/screenshots/gamelist-grid-marquee.png" alt="Grid view with marquees"> </td>
     </tr>
   </tbody>
 </table>
 
-### Detailed View
-
-The Detailed view lists the games on the left and shows the selected game's scraped image on the right.
-
-<img src="./assets/screenshots/gamelist-detailed.png" alt="Detailed view" width="50%">
-
 > [!NOTE]
-> Video View uses the same layout as Detailed View, and plays a video in the background after a delay. It needs videos scraped for your games.
-
-### Basic View
-
-The Basic view is a plain game list with a controller illustration for the system.
-
-<img src="./assets/screenshots/gamelist-basic.png" alt="Basic view" width="50%">
+> The Detailed, Video and Basic layouts are still being finished. Grid is the view the theme is built around, and the one it opens by default.
 
 ## Theme Configuration
 
