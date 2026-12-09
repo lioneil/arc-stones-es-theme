@@ -73,11 +73,14 @@ run() {
   local mounts=()
   if [ -d "$REPO/dev/library/roms" ]; then
     mkdir -p "$REPO/dev/.state/roms"
-    mounts+=(-v "$REPO/dev/library/roms:/storage/roms" -e PREVIEW_LIBRARY=1)
+    mounts+=(-v "$REPO/dev/library/roms:/storage/roms")
   fi
   if [ -d "$REPO/dev/library/collections" ]; then
     mkdir -p "$REPO/dev/.state/.config/emulationstation/collections"
     mounts+=(-v "$REPO/dev/library/collections:/storage/.config/emulationstation/collections")
+  fi
+  if [ "${#mounts[@]}" -gt 0 ]; then
+    mounts+=(-e PREVIEW_LIBRARY=1)
   fi
 
   (
