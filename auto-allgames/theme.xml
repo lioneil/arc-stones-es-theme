@@ -42,7 +42,6 @@
     </gridtile>
 
     <image name="logo">
-      <path>./nonexistent.png</path>
       <visible>false</visible>
     </image>
 

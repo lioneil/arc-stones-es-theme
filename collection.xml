@@ -29,9 +29,9 @@
 
   <view name="system, basic, detailed, video, grid">
     <image name="logo">
+      <path>./assets/systems/${system.theme}.svg</path>
       <path>./${system.theme}/marquee.svg</path>
       <path>./${system.theme}/marquee.png</path>
-      <path>./assets/systems/${system.theme}.svg</path>
     </image>
   </view>
 </theme>
