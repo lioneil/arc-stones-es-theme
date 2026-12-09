@@ -126,7 +126,7 @@ It prints `PASS` when every check holds.
 
 ## Releasing
 
-The first release is still outstanding. Start at `v0.1.0`, or `v1.0.0` once the theme is stable.
+Releases use semantic version tags. The first release is `v1.0.0`.
 
 1. Pick the next semantic version and tag it `vX.Y.Z`, then push the tag.
 2. Build the zip: `git archive --format=zip --prefix=arc-stones/ -o arc-stones-vX.Y.Z.zip vX.Y.Z`
