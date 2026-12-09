@@ -22,6 +22,9 @@
 
     <!-- Sounds -->
     <themeSoundScroll>./assets/sounds/scroll.wav</themeSoundScroll>
+    <themeSoundBack>./assets/sounds/back.wav</themeSoundBack>
+    <themeSoundLaunch>./assets/sounds/launch.wav</themeSoundLaunch>
+    <themeSoundMenuOpen>./assets/sounds/select.wav</themeSoundMenuOpen>
 
     <!-- Default font sizes -->
     <themeFontSizeMenuTitle>0.028</themeFontSizeMenuTitle>

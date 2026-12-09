@@ -23,6 +23,20 @@
     </helpsystem>
   </view>
 
+  <view name="basic, detailed, video, grid">
+    <sound name="back">
+      <path>${themeSoundBack}</path>
+    </sound>
+
+    <sound name="launch">
+      <path>${themeSoundLaunch}</path>
+    </sound>
+
+    <sound name="menuOpen">
+      <path>${themeSoundMenuOpen}</path>
+    </sound>
+  </view>
+
   <view name="system">
     <helpsystem name="help">
       <pos>0.50 1.5</pos>
