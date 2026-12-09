@@ -20,28 +20,18 @@
     </text>
 
     <datetime name="md_releasedate">
-      <visible>true</visible>
-      <format>%Y</format>
-      <origin>0 0</origin>
-      <size>0.5 auto</size>
-      <color>${themeTextMutedColor}</color>
-      <fontPath>${themeFontFamily}</fontPath>
-      <alignment>left</alignment>
-      <fontSize>${themeFontSizeHelpText}</fontSize>
+      <visible>false</visible>
     </datetime>
 
-    <text name="md_separator" extra="true">
-      <visible>true</visible>
-      <text>|</text>
-      <size>0.015 0.015</size>
-      <color>${themeTextMutedColor}</color>
-      <fontPath>${themeFontFamily}</fontPath>
-      <alignment>left</alignment>
-      <fontSize>0.010</fontSize>
+    <text name="md_genre">
+      <visible>false</visible>
     </text>
 
-    <text name="md_genre">
+    <!-- Year and genre on one line: either value alone, or both joined by a
+         separator. A missing value leaves no "Unknown" and no stray separator. -->
+    <text name="md_yeargenre" extra="true">
       <visible>true</visible>
+      <text>!empty({game:releaseyear}) &amp;&amp; !empty({game:genre}) ? {game:releaseyear} + " | " + {game:genre} : {game:releaseyear} + {game:genre}</text>
       <origin>0 0</origin>
       <size>0.5 auto</size>
       <color>${themeTextMutedColor}</color>

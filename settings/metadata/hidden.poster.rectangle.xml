@@ -10,18 +10,9 @@
       <pos>0.015 0.8425</pos>
     </text>
 
-    <datetime name="md_releasedate">
+    <text name="md_yeargenre" extra="true">
       <pos>0.015 0.8925</pos>
-    </datetime>
-
-    <text name="md_separator" extra="true">
-      <pos>0.079 0.8925</pos>
-      <visible>true</visible>
-      <text>|</text>
-    </text>
-
-    <text name="md_genre">
-      <pos>0.079 0.8925</pos>
+      <size>0.97 auto</size>
     </text>
 
     <text name="md_description">

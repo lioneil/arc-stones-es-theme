@@ -13,16 +13,8 @@
       <pos>0.015 0.8725</pos>
     </text>
 
-    <datetime name="md_releasedate">
+    <text name="md_yeargenre" extra="true">
       <pos>0.015 0.9225</pos>
-    </datetime>
-
-    <text name="md_separator" extra="true">
-      <pos>0.079 0.8925</pos>
-    </text>
-
-    <text name="md_genre">
-      <pos>0.079 0.9225</pos>
     </text>
 
     <imagegrid name="gamegrid">
