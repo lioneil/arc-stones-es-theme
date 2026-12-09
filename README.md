@@ -79,7 +79,7 @@ The Grid view shows box art by default, and the Grid Image Source option switche
 </table>
 
 > [!NOTE]
-> The Detailed, Video and Basic layouts are still being finished. Grid is the view the theme is built around, and the one it opens by default.
+> The Detailed and Video layouts are still being finished. Grid is the view the theme is built around, and the one it opens by default.
 
 ## Theme Configuration
 
