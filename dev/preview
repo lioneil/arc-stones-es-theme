@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=rocknix.env
+source "$REPO/dev/rocknix.env"
+IMAGE="arc-stones-preview:${ES_COMMIT:0:7}"
+NAME=arc-stones-preview
+
+die() {
+  echo "preview: $*" >&2
+  exit 1
+}
+
+usage() {
+  echo "usage: dev/preview [build | shot [name] | reset]"
+  exit 1
+}
+
+check_tools() {
+  command -v docker >/dev/null 2>&1 || die "docker not found; install Docker to use the preview"
+  command -v Xephyr >/dev/null 2>&1 || die "Xephyr not found; install the xserver-xephyr package"
+  docker info >/dev/null 2>&1 || die "cannot reach the Docker daemon as $(id -un); start Docker or add yourself to the docker group"
+}
+
+build() {
+  docker build -f "$REPO/dev/Dockerfile" \
+    --build-arg ES_COMMIT="$ES_COMMIT" \
+    --build-arg ES_RENDERER="$ES_RENDERER" \
+    -t "$IMAGE" "$REPO/dev" || die "image build failed; the Docker output above names the step"
+}
+
+xephyr_pid=""
+watcher_pid=""
+display_file="$REPO/dev/.state/display"
+
+cleanup() {
+  trap - EXIT INT TERM
+  [ -n "$watcher_pid" ] && kill "$watcher_pid" 2>/dev/null || true
+  docker stop -t 2 "$NAME" >/dev/null 2>&1 || true
+  [ -n "$xephyr_pid" ] && kill "$xephyr_pid" 2>/dev/null || true
+  rm -f "$display_file"
+}
+
+run() {
+  if [ -n "$(docker ps -q -f "name=^${NAME}$")" ]; then
+    die "a preview is already running; stop it first"
+  fi
+  docker image inspect "$IMAGE" >/dev/null 2>&1 || build
+
+  local n=10
+  while [ -e "/tmp/.X11-unix/X$n" ] || [ -e "/tmp/.X$n-lock" ]; do
+    n=$((n + 1))
+    [ "$n" -le 99 ] || die "no free X display between :10 and :99"
+  done
+
+  Xephyr ":$n" -screen 640x480 -title "Arc Stones preview" -no-host-grab >/dev/null 2>&1 &
+  xephyr_pid=$!
+  local waited=0
+  while [ ! -e "/tmp/.X11-unix/X$n" ]; do
+    if [ "$waited" -ge 50 ] || ! kill -0 "$xephyr_pid" 2>/dev/null; then
+      kill "$xephyr_pid" 2>/dev/null || true
+      die "Xephyr did not start on :$n"
+    fi
+    sleep 0.1
+    waited=$((waited + 1))
+  done
+
+  # Created here so the user owns them; Docker would create missing mount points as root.
+  mkdir -p "$REPO/dev/shots" \
+    "$REPO/dev/.state/.config/emulationstation/themes/arc-stones"
+  local mounts=()
+  if [ -d "$REPO/dev/library/roms" ]; then
+    mkdir -p "$REPO/dev/.state/roms"
+    mounts+=(-v "$REPO/dev/library/roms:/storage/roms")
+  fi
+  if [ -d "$REPO/dev/library/collections" ]; then
+    mkdir -p "$REPO/dev/.state/.config/emulationstation/collections"
+    mounts+=(-v "$REPO/dev/library/collections:/storage/.config/emulationstation/collections")
+  fi
+  echo "$n" > "$display_file"
+
+  trap cleanup EXIT
+  trap 'exit 130' INT TERM
+
+  (
+    while kill -0 "$xephyr_pid" 2>/dev/null; do
+      sleep 1
+    done
+    docker stop -t 2 "$NAME" >/dev/null 2>&1 || true
+  ) &
+  watcher_pid=$!
+
+  local tty_flag=()
+  [ -t 0 ] && tty_flag=(-it)
+
+  local args=(
+    run --rm --name "$NAME" "${tty_flag[@]}"
+    --user "$(id -u):$(id -g)"
+    -e "DISPLAY=:$n" -e HOME=/storage
+    -v "/tmp/.X11-unix/X$n:/tmp/.X11-unix/X$n"
+    -v "$REPO/dev:/opt/preview:ro"
+    -v "$REPO:/storage/.config/emulationstation/themes/arc-stones:ro"
+    -v "$REPO/dev/.state:/storage"
+    -v "$REPO/dev/shots:/shots"
+    "${mounts[@]}"
+    "$IMAGE"
+  )
+
+  if [ -t 0 ]; then
+    docker "${args[@]}" || true
+  else
+    # Background plus wait lets a signal reach the trap while the container runs.
+    docker "${args[@]}" &
+    wait $! || true
+  fi
+}
+
+case "${1:-}" in
+  "")
+    check_tools
+    run
+    ;;
+  build)
+    check_tools
+    build
+    ;;
+  *)
+    usage
+    ;;
+esac
