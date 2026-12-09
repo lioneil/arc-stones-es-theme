@@ -4,7 +4,8 @@ type: feature
 priority: High
 reporter: john-dionisio1
 created: 2026-12-09T21:58:22+08:00
-updated: 2026-12-09T22:48:57+08:00
+updated: 2026-12-09T23:16:36+08:00
+resolved: 2026-12-09T23:16:36+08:00
 ---
 
 Clear the should-fix items from the public-readiness review before the first release (DEV-0001): the year and genre caption, the unplayed sounds, unused and oversized files, and credits for bundled media.
@@ -24,7 +25,7 @@ As an ARC-S owner running Rocknix, I want the game captions, sounds and credits 
 ### Acceptance Criteria
 
 1. [x] **Given** the Grid, Detailed or Video view, **when** the selected game has both a year and a genre, **then** one line reads `<year> | <genre>`; with only one of them, it reads that value alone with no separator; with neither, the line is empty. "Unknown" never appears in it.
-2. [ ] **Given** a game list, **when** the user backs out of a folder, opens the game options menu or launches a game, **then** ES plays `back.wav`, `select.wav` or `launch.wav`; scrolling still plays `scroll.wav`. ES has no theme sound for leaving a game list for the system view.
+2. [x] **Given** a game list, **when** the user backs out of a folder, opens the game options menu or launches a game, **then** ES plays `back.wav`, `select.wav` or `launch.wav`; scrolling still plays `scroll.wav`. ES has no theme sound for leaving a game list for the system view.
 3. [x] Files no theme XML loads are deleted: every `*.alt.png`; `assets/systems/auto-allgames.original.svg` and `auto-lastplayed.original.svg`; the `marquee.svg` in beatemup, darkstalkers, marvelvscapcom, streetfighter and tmnt (each hidden behind its `marquee.png`); `lineart.svg` in darkstalkers, homebrews and openbor; `bootlegs/bootlegs.svg`; `video.crt.xml` and `assets/video/crt-bezel.svg`; `grid.list.xml`; `settings/metadata/shown.poster.square.xml`; `settings/carousel/text.xml`; `assets/fonts/ChangaOne-Italic.ttf`; `assets/icons/SaveState.png`; `assets/icons/wifi-vertical.svg`; `assets/menu/frame.glowing.png`; `assets/white.png`; `assets/backgrounds/white.png` and the `themeWhiteBackground` variable, which only the deleted `video.crt.xml` used; and `favorite.wav`, `quicksysselect.wav` and `systembrowse.wav`, which ES has no event for.
 4. [x] No theme PNG is larger than 960x720; larger ones are scaled down to fit, keeping their aspect ratio, with metadata stripped, and none ends up larger in bytes than before unless no encoding gets it smaller.
 5. [x] The README credits Batocera's Carbon theme (fabricecaruso) for the menu icons, the gamepad, gun and wheel icons and `scroll.wav`, art-book for `static.mp4` and the bold Cabin file, Carbon for the regular Cabin file, and lists the battery icons, `wifi.svg`, `planemode.svg`, `Games.png`, `brightness.png` and the remaining sounds as origin unknown.
