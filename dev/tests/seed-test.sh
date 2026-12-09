@@ -58,16 +58,37 @@ bash "$SEED"
 changed=$(find "$STORAGE" -newer "$stamp" -type f)
 [ -z "$changed" ] || fail "second run changed files: $changed"
 
-# 6. Library mode.
+# 6. An interrupted first run is repaired by the next run.
+INT="$(mktemp -d)"
+mkdir -p "$INT/roms/snes" "$INT/roms/megadrive" "$INT/.config/emulationstation/collections"
+: > "$INT/roms/snes/Super Metroid.sfc"
+: > "$INT/roms/megadrive/Sonic and Knuckles.md"
+printf '%s\n' "/storage/roms/snes/Super Metroid.sfc" > "$INT/.config/emulationstation/collections/custom-metroid.cfg"
+STORAGE="$INT" bash "$SEED"
+for s in "$STORAGE"/roms/*/; do
+  [ -f "$INT/roms/$(basename "$s")/gamelist.xml" ] || fail "interrupted run lacks gamelist for $(basename "$s")"
+done
+intcount=$( (find "$INT/.config/emulationstation/collections" -maxdepth 1 -name 'custom-*.cfg' 2>/dev/null || true) | wc -l)
+[ "$intcount" -eq 26 ] || fail "interrupted run: expected 26 collection files, found $intcount"
+for f in "$INT"/.config/emulationstation/collections/custom-*.cfg; do
+  [ "$(sort "$f" | uniq -d | wc -l)" -eq 0 ] || fail "duplicate line in $f"
+done
+
+# 7. Library mode: nothing is generated, even into an empty roms folder.
 LIB="$(mktemp -d)"
 mkdir -p "$LIB/roms/snes"
 : > "$LIB/roms/snes/Real Game.sfc"
-STORAGE="$LIB" bash "$SEED"
+PREVIEW_LIBRARY=1 STORAGE="$LIB" bash "$SEED"
 for c in es_systems.cfg es_input.cfg es_settings.cfg; do
   [ -f "$LIB/.config/emulationstation/$c" ] || fail "library mode lacks $c"
 done
 [ ! -e "$LIB/roms/snes/media" ] || fail "library mode created media/"
 [ ! -e "$LIB/roms/snes/gamelist.xml" ] || fail "library mode created gamelist.xml"
 [ ! -e "$LIB/.config/emulationstation/collections" ] || fail "library mode created collections/"
+EMPTY="$(mktemp -d)"
+mkdir -p "$EMPTY/roms"
+PREVIEW_LIBRARY=1 STORAGE="$EMPTY" bash "$SEED"
+[ -z "$(find "$EMPTY/roms" -mindepth 1 -print -quit)" ] || fail "library mode generated files into an empty roms folder"
+[ ! -e "$EMPTY/.config/emulationstation/collections" ] || fail "library mode with empty roms created collections/"
 
 echo PASS

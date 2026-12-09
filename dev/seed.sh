@@ -39,11 +39,18 @@ if [ ! -L "$STORAGE/.emulationstation" ]; then
 fi
 
 mkdir -p "$STORAGE/roms"
-if [ -n "$(find "$STORAGE/roms" -type f -print -quit)" ]; then
+# A mounted library is never filled with placeholders.
+if [ "${PREVIEW_LIBRARY:-}" = 1 ]; then
+  exit 0
+fi
+# The marker is written last, so an interrupted run is repaired by the next one.
+MARKER="$CONFIG/.placeholders-done"
+if [ -f "$MARKER" ]; then
   exit 0
 fi
 
 declare -A GAMELIST=()
+declare -A STARTED=()
 mkdir -p "$CONFIG/collections"
 
 while IFS='|' read -r system file title collection; do
@@ -68,6 +75,11 @@ while IFS='|' read -r system file title collection; do
 "
 
   if [ -n "$collection" ]; then
+    # The first line of each collection starts the file fresh, so a rerun never appends.
+    if [ -z "${STARTED[$collection]:-}" ]; then
+      : > "$CONFIG/collections/custom-$collection.cfg"
+      STARTED[$collection]=1
+    fi
     printf '%s\n' "/storage/roms/$system/$file" >> "$CONFIG/collections/custom-$collection.cfg"
   fi
 done < "$FIXTURES/games.txt"
@@ -79,3 +91,5 @@ for system in "${!GAMELIST[@]}"; do
     printf '</gameList>\n'
   } > "$STORAGE/roms/$system/gamelist.xml"
 done
+
+: > "$MARKER"
