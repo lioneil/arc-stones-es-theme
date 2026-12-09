@@ -350,10 +350,15 @@ Arc Stones is based on [Obsidian](https://github.com/lioneil/obsidian-es-theme-r
 - The "Hacks" text in the [ROMHacks](./romhacks/marquee.png) logo uses Lazer '84, a free font inspired by the 80s, designed by [Juan Hodgson](https://www.behance.net/gallery/31261857/LAZER-84-Free-Font).
 - Game posters by the author, on [SteamGridDB](https://www.steamgriddb.com/profile/76561198375043098).
 
+**Bundled media**
+
+- Menu icons (`assets/icons/*.png` except `Games.png` and `brightness.png`), the gamepad, gun and wheel icons, and the scroll sound are from Batocera's [Carbon theme](https://github.com/fabricecaruso/es-theme-carbon) by fabricecaruso.
+- The static video (`assets/video/static.mp4`) is from [art-book](https://github.com/anthonycaccese/es-theme-art-book) by anthonycaccese.
+- The battery icons, `wifi.svg`, `planemode.svg`, `Games.png`, `brightness.png` and the back, launch and select sounds are of unknown origin. If you made one of them, open an issue and it will be credited.
+
 **Fonts**
 
 - Cabin by Pablo Impallari (SIL Open Font License 1.1, from Google Fonts).
-- Changa One by Eduardo Tunni (SIL Open Font License 1.1, from Google Fonts).
 
 **Trademarks**
 
@@ -361,4 +366,4 @@ Game, console and company names, logos and artwork belong to their respective ow
 
 ## License
 
-The theme's own XML, layouts and original art are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](./LICENSE). Bundled fonts keep their SIL Open Font License 1.1.
+The theme's own XML, layouts and original art are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](./LICENSE). The bundled font keeps its SIL Open Font License 1.1.
