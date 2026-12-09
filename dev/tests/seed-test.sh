@@ -91,4 +91,10 @@ PREVIEW_LIBRARY=1 STORAGE="$EMPTY" bash "$SEED"
 [ -z "$(find "$EMPTY/roms" -mindepth 1 -print -quit)" ] || fail "library mode generated files into an empty roms folder"
 [ ! -e "$EMPTY/.config/emulationstation/collections" ] || fail "library mode with empty roms created collections/"
 
+# 8. A system list from the library replaces the fixture list on a fresh state.
+CUSTOM="$(mktemp -d)"
+printf '<systemList><!-- custom --></systemList>\n' > "$CUSTOM/es_systems.cfg"
+LIBRARY_SYSTEMS="$CUSTOM/es_systems.cfg" STORAGE="$CUSTOM/st" bash "$SEED"
+grep -q 'custom' "$CUSTOM/st/.config/emulationstation/es_systems.cfg" || fail "library es_systems.cfg was not used"
+
 echo PASS

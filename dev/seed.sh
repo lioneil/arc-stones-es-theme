@@ -3,6 +3,7 @@ set -euo pipefail
 
 STORAGE="${STORAGE:-/storage}"
 FIXTURES="${FIXTURES:-/opt/preview/fixtures}"
+LIBRARY_SYSTEMS="${LIBRARY_SYSTEMS:-/opt/preview/library/es_systems.cfg}"
 
 CONFIG="$STORAGE/.config/emulationstation"
 
@@ -32,6 +33,10 @@ mkdir -p "$CONFIG" "$STORAGE/.config/system/configs"
 
 if [ ! -f "$CONFIG/es_settings.cfg" ]; then
   cp "$FIXTURES/es_systems.cfg" "$FIXTURES/es_input.cfg" "$FIXTURES/es_settings.cfg" "$CONFIG/"
+  # A system list copied from the device replaces the fixture list.
+  if [ -f "$LIBRARY_SYSTEMS" ]; then
+    cp "$LIBRARY_SYSTEMS" "$CONFIG/es_systems.cfg"
+  fi
 fi
 
 if [ ! -L "$STORAGE/.emulationstation" ]; then

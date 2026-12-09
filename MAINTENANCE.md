@@ -64,7 +64,9 @@ By default the preview seeds a small sample library. To see your own games, copy
 - `dev/library/roms/<system>/` holds each system's `gamelist.xml` and media exactly as on the device, copied from `/storage/roms`.
 - `dev/library/collections/` holds your custom collection files, such as `custom-<name>.cfg`, copied from `/storage/.config/emulationstation/collections`. Their paths stay as `/storage/roms/...`, which is where the preview mounts `dev/library/roms`.
 
-Each folder is mounted only when it exists. A mounted `roms` folder replaces the sample library, and a mounted `collections` folder replaces the sample collections.
+- `dev/library/es_systems.cfg` is the device's system list, so systems beyond the eight sample ones appear. Rocknix reads `/storage/.config/emulationstation/es_systems_custom.cfg`, then `/storage/.config/emulationstation/es_systems.cfg`, then `/etc/emulationstation/es_systems.cfg` (a link to the system copy), so copy the system list from `/etc/emulationstation/es_systems.cfg` on the device. When the file exists it is used in place of `dev/fixtures/es_systems.cfg`.
+
+Each folder is mounted only when it exists. A mounted `roms` folder replaces the sample library, and a mounted `collections` folder replaces the sample collections. The system list is copied on the first run after a reset, so run `dev/preview reset` after adding, changing or removing anything in `dev/library`.
 
 ### Updating the pin
 
