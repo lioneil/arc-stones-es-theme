@@ -1,7 +1,6 @@
 .diskette/sequence merge=diskette-sequence
 dev/ export-ignore
 docs/ export-ignore
-.github/ export-ignore
 .diskette/ export-ignore
 MAINTENANCE.md export-ignore
 .gitattributes export-ignore

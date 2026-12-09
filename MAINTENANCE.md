@@ -94,11 +94,14 @@ The `retropie/`, `retroarch/` and `retrobat/` folders hold the per-frontend vari
 
 ## Checks
 
-Run both from the repo root. CI runs the same commands.
+Run both from the repo root.
 
 ```bash
 find . -name '*.xml' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noout
-python3 .github/scripts/check-paths.py
+```
+
+```bash
+python3 dev/check-paths.py
 ```
 
 The first command prints nothing when every XML file is well-formed. The second reports every file referenced from the XML that is missing on disk and exits non-zero if any are. Paths that contain an unresolved `${...}` variable are listed as skipped and do not fail the check.
@@ -113,8 +116,7 @@ It prints `PASS` when every check holds.
 
 ## Monthly upkeep
 
-- Merge the Dependabot pull requests for GitHub Actions.
-- Check that CI is green on the default branch.
+- Run the checks above on the default branch.
 - Check the EmulationStation and ES-DE release notes and theme documentation for changes to the theme format, then test the theme on a current image.
 
 ## Releasing
