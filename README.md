@@ -78,8 +78,18 @@ The Grid view shows box art by default, and the Grid Image Source option switche
   </tbody>
 </table>
 
-> [!NOTE]
-> The Detailed and Video layouts are still being finished. Grid is the view the theme is built around, and the one it opens by default.
+### Basic, Detailed and Video Views
+
+The Basic view is a full-width game list with the system or collection art peeking in from the bottom right. The Detailed and Video views share one layout: the game list on the left, and on the right the box art (Detailed) or the game's video (Video), followed by the release year, genre and description. The Video view shows the screenshot when a game has no video.
+
+<table style="width: 100%">
+  <tbody>
+    <tr>
+      <td> <img src="./assets/screenshots/gamelist-basic-snes.png" alt="Basic view of the SNES"> </td>
+      <td> <img src="./assets/screenshots/gamelist-detailed-snes.png" alt="Detailed view of the SNES"> </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Theme Configuration
 

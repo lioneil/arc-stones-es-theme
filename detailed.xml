@@ -1,74 +1,105 @@
 <theme>
   <formatVersion>7</formatVersion>
 
-  <view name="detailed">
-    <image name="header" extra="true">
-      <visible>false</visible>
-      <path>${themeWhiteBackground}</path>
-      <color>00000060</color>
-      <origin>0 0</origin>
-      <pos>0 0</pos>
-      <tile>true</tile>
-      <size>1 0.070</size>
-      <zIndex>6</zIndex>
-    </image>
-
-    <image if="${global.help}" name="footer" extra="true">
-      <visible>false</visible>
-      <path>${themeWhiteBackground}</path>
-      <color>00000088</color>
-      <origin>0 1</origin>
-      <pos>0 1</pos>
-      <tile>true</tile>
-      <size>1 0.070</size>
-      <zIndex>6</zIndex>
-    </image>
-
-    <image name="listcard" extra="true">
-      <path>${systemBackgroundImage}</path>
-      <color>${systemBackgroundColor}</color>
-      <origin>0 0</origin>
-      <pos>0 0</pos>
-      <tile>true</tile>
-      <size>0.525 1</size>
-      <zIndex>5</zIndex>
-    </image>
-
+  <!-- Shared by the detailed and video views: the game list on the left, the
+       selected game's media, year, genre and description on the right. -->
+  <view name="detailed, video">
     <textlist name="gamelist">
-      <size>0.520 0.70</size>
+      <alignment>left</alignment>
+      <origin>0 0</origin>
+      <pos>0.04 0.20</pos>
+      <size>0.50 0.6875</size>
+      <horizontalMargin>0.02</horizontalMargin>
+      <fontSize>${themeFontSizeMenuText}</fontSize>
+      <selectedColor>${themeTextColor}</selectedColor>
     </textlist>
 
-    <image name="md_image">
-      <origin>0.5 0</origin>
-      <pos>0.775 0</pos>
-      <maxSize>0.55 1</maxSize>
-      <zIndex>2</zIndex>
+    <datetime name="md_releasedate">
+      <visible>true</visible>
+      <format>%Y</format>
+      <origin>0 0</origin>
+      <pos>0.57 0.635</pos>
+      <size>0.055 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </datetime>
+
+    <text name="md_separator" extra="true">
+      <visible>true</visible>
+      <text>|</text>
+      <origin>0 0</origin>
+      <pos>0.625 0.635</pos>
+      <size>0.02 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>center</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+
+    <text name="md_genre">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.65 0.635</pos>
+      <size>0.31 auto</size>
+      <color>${themeTextMutedColor}</color>
+      <fontPath>${themeFontFamily}</fontPath>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeHelpText}</fontSize>
+    </text>
+
+    <text name="md_description">
+      <visible>true</visible>
+      <origin>0 0</origin>
+      <pos>0.57 0.685</pos>
+      <size>0.39 0.20</size>
+      <fontPath>${themeFontFamilyRegular}</fontPath>
+      <color>${themeTextMutedColor}</color>
+      <alignment>left</alignment>
+      <fontSize>${themeFontSizeCaption}</fontSize>
+    </text>
+
+    <image name="md_image, md_marquee">
+      <visible>false</visible>
     </image>
 
+    <rating name="md_rating">
+      <visible>false</visible>
+    </rating>
+
     <text name="
+      md_name,
+      md_lbl_rating,
+      md_lbl_releasedate,
       md_lbl_developer,
       md_lbl_publisher,
+      md_lbl_genre,
+      md_lbl_players,
       md_lbl_lastplayed,
       md_lbl_playcount,
-      md_lbl_players,
-      md_lbl_releasedate
-    ">
-      <visible>false</visible>
-    </text>
-    <text name="
-      md_genre,
+      md_lbl_gametime,
       md_developer,
       md_publisher,
-      md_lastplayed,
-      md_players
+      md_players,
+      md_playcount,
+      md_gametime
     ">
       <visible>false</visible>
     </text>
-    <datetime name="
-      md_releasedate,
-      md_lastplayed
-    ">
+
+    <datetime name="md_lastplayed">
       <visible>false</visible>
     </datetime>
+  </view>
+
+  <view name="detailed">
+    <image name="md_thumbnail">
+      <visible>true</visible>
+      <origin>0.5 0</origin>
+      <pos>0.765 0.20</pos>
+      <maxSize>0.39 0.42</maxSize>
+      <zIndex>2</zIndex>
+    </image>
   </view>
 </theme>
