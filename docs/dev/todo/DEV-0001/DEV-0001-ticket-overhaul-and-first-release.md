@@ -38,6 +38,7 @@ As an ARC-S owner running Rocknix, I want a released Arc Stones theme with insta
 
 ### Additional Information
 
-- Development preview: DEV-0002. Artwork carousel: DEV-0003. Release blockers: DEV-0004.
+- Development preview: DEV-0002. Artwork carousel: DEV-0003. Release blockers: DEV-0004. Detailed and Video views: DEV-0005. Basic view: DEV-0006.
+- Grid view caption: when a game has no year, the year and genre fields under the selected title overlap ("UnknownUnknown"), because "Unknown" is wider than the space left for a year.
 - Should-fix items from the public-readiness review (not blocking): oversized images, unused files, missing shebangs, and credits for bundled sounds, video and icons.
 - Open questions: none.
