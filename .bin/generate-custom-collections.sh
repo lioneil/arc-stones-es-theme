@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # TODO: add more games
 # format:
 # [custom-collection]:"game1;game2;case-insensitive;supports spaces;etc"
@@ -30,7 +31,7 @@ typeset -A GAMES=(
 )
 
 # Matching is case-insensitive (nocasematch is set below).
-VALID_EXTENSIONS="nes|fds|sfc|smc|gb|gbc|gba|nds|md|gen|bin|smd|sms|gg|32x|pce|sgx|ngp|ngc|ws|wsc|a26|a78|lnx|n64|z64|v64|pbp|cso|iso|chd|cue|gdi|cdi|zip|7z|rar"
+VALID_EXTENSIONS="nes|fds|sfc|smc|gb|gbc|gba|nds|md|gen|bin|smd|sms|gg|32x|pce|sgx|ngp|ngc|ws|wsc|a26|a78|lnx|n64|z64|v64|pbp|cso|iso|chd|cue|gdi|cdi|m3u|rvz|zip|7z|rar"
 
 COLLECTIONS="$(ls -1 ./)"
 COLLECTIONS="${COLLECTIONS}"
@@ -51,6 +52,24 @@ prompt_path() {
     local label="$1" default="$2" input
     read -r -p "$label [$default]: " input </dev/tty
     echo "${input:-$default}"
+}
+
+# Succeeds when a file only belongs to a bigger game in its folder: a .bin track
+# that a .cue (same base name, or any .cue naming it) describes, or a .cue/.chd
+# disc that an .m3u lists. Cartridge .bin files with no .cue are not disc parts.
+is_disc_part() {
+    local dir="$1" file="$2" other
+    if [[ $file == *.bin ]]; then
+        [[ -f "$dir/${file%.*}.cue" ]] && return 0
+        for other in "$dir"/*.cue; do
+            [[ -f $other ]] && grep -qiF -- "$file" "$other" && return 0
+        done
+    elif [[ $file == *.cue || $file == *.chd ]]; then
+        for other in "$dir"/*.m3u; do
+            [[ -f $other ]] && grep -qiF -- "$file" "$other" && return 0
+        done
+    fi
+    return 1
 }
 
 DEFAULT_ROMS_PATH="$(detect_path "/roms" "/storage/roms" "$HOME/RetroPie/roms")"
@@ -146,6 +165,11 @@ for collection in "${!GAMES[@]}"; do
                 if [[ $file = $filename* ]]; then
                     if ! [[ $file =~ .*\.($VALID_EXTENSIONS)$ ]]; then
                         echo "✘ SKIPPING: Unknown file extension for $file";
+                        continue
+                    fi
+
+                    if is_disc_part "$ROMS_PATH/${system}" "$file"; then
+                        echo "✘ SKIPPING: $file is part of a disc image or playlist"
                         continue
                     fi
 
