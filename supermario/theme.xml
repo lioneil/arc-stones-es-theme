@@ -1,4 +1,10 @@
 <theme>
   <formatVersion>7</formatVersion>
   <include>./../collection.xml</include>
+
+  <view name="basic">
+    <image name="lineart" extra="true">
+      <pos>0.75 0.80</pos>
+    </image>
+  </view>
 </theme>

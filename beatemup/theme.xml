@@ -11,4 +11,14 @@
       <linearSmooth>false</linearSmooth>
     </image>
   </view>
+
+  <view name="basic">
+    <image name="lineart" extra="true">
+      <color>FFFFFFFF</color>
+      <origin>1 1</origin>
+      <pos>0.96 0.92</pos>
+      <maxSize>0.3125 0.37</maxSize>
+      <linearSmooth>false</linearSmooth>
+    </image>
+  </view>
 </theme>

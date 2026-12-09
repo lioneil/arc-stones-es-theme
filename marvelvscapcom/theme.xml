@@ -1,4 +1,11 @@
 <theme>
   <formatVersion>7</formatVersion>
   <include>./../collection.xml</include>
+
+  <view name="basic">
+    <image name="lineart" extra="true">
+      <pos>0.70 0.70</pos>
+      <rotation>-12</rotation>
+    </image>
+  </view>
 </theme>

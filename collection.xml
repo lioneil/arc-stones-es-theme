@@ -7,6 +7,9 @@
       <visible>true</visible>
       <path>./${system.theme}/lineart.png</path>
       <path>./${system.theme}/artwork.png</path>
+      <color>FFFFFF59</color>
+      <pos>0.90 0.80</pos>
+      <maxSize>0.70 0.80</maxSize>
       <rotation>0</rotation>
     </image>
   </view>
