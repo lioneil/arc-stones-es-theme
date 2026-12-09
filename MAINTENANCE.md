@@ -85,12 +85,17 @@ The preview is the first check. This section is the smoke test on real hardware 
 
 The theme is plain XML and image files, so testing means copying changed files to a device and reloading EmulationStation.
 
-1. Set `REMOTE_USER`, `REMOTE_HOST` and `REMOTE_DIR` at the top of `scp.sh` for your device. The script needs `sshpass` and reads the password from the same file, so keep local edits to those values out of commits.
-2. Run `./scp.sh`. It copies every modified or untracked file reported by git to `REMOTE_DIR` with `scp`. It sends each file into the top level of `REMOTE_DIR`, so files in subfolders need `scp -r` or `rsync` instead: `rsync -av --exclude .git --exclude docs ./ user@host:<themes dir>/arc-stones-es-theme-retropie/`
-3. On the device, select the theme under UI Settings, Theme Set, and restart EmulationStation after each change.
-4. Check the system view, then each gamelist view (basic, detailed, video, grid), on a 4:3 screen.
+1. Enable SSH on the device (Rocknix: System Settings, Network Settings, Enable SSH) and add a host entry for it, named `rocknix` here, to `~/.ssh/config`.
+2. From the repo root, copy the theme to the device. Rocknix keeps user themes in `/storage/.config/emulationstation/themes/`:
 
-The `retropie/`, `retroarch/` and `retrobat/` folders hold the per-frontend variants. Test a change to shared files on RetroPie and on at least one other target.
+```bash
+rsync -av --exclude .git --exclude dev --exclude docs --exclude .diskette ./ rocknix:/storage/.config/emulationstation/themes/arc-stones/
+```
+
+3. On the device, select Arc Stones under User Interface Settings, Theme Set, and restart EmulationStation after each change.
+4. Check the system view, then each gamelist view (basic, detailed, video, grid).
+
+The `retropie/`, `retroarch/` and `retrobat/` folders are system themes for those carousel entries, like any other system folder.
 
 ## Checks
 
