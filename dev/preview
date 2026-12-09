@@ -116,6 +116,23 @@ run() {
   fi
 }
 
+is_running() {
+  [ -n "$(docker ps -q -f "name=^${NAME}$")" ]
+}
+
+shot() {
+  is_running || die "no preview is running; start one with dev/preview"
+  local name="${1:-$(date +%Y%m%d-%H%M%S)}"
+  docker exec "$NAME" import -display ":$(cat "$display_file")" -window root "/shots/$name.png"
+  echo "saved dev/shots/$name.png"
+}
+
+reset() {
+  is_running && die "stop the preview before resetting"
+  rm -rf "$REPO/dev/.state"
+  echo "cleared dev/.state"
+}
+
 case "${1:-}" in
   "")
     check_tools
@@ -124,6 +141,14 @@ case "${1:-}" in
   build)
     check_tools
     build
+    ;;
+  shot)
+    check_tools
+    shot "${2:-}"
+    ;;
+  reset)
+    check_tools
+    reset
     ;;
   *)
     usage
