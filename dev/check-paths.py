@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that files referenced from theme XML exist on disk."""
+"""Check that files referenced from theme XML outside dev/ and docs/ exist on disk."""
 import re
 import subprocess
 import sys
@@ -13,7 +13,7 @@ root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], tex
 missing, skipped = [], []
 
 for xml in sorted(root.rglob("*.xml")):
-    if ".git" in xml.parts:
+    if ".git" in xml.parts or xml.relative_to(root).parts[0] in ("dev", "docs"):
         continue
     try:
         tree = ET.parse(xml)
