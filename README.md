@@ -217,7 +217,7 @@ The script writes `custom-<collection-name>.cfg` files to your EmulationStation 
 
 **How it works**
 
-The script reads your `roms` directory and regex-matches the file names it finds against a preset of known file names for each collection. It is low-tech: the link between a collection and its games is hardcoded in the [script](./.bin/generate-custom-collections.sh), which also lists the file names for each collection. It only picks up files with a common ROM extension (`nes`, `sfc`, `gba`, `md`, `zip`, `chd` and so on, case-insensitive); the full list is `VALID_EXTENSIONS` in the script.
+The script reads your `roms` directory and matches the file names it finds against a preset of known file names for each collection: a file is a match when its name starts with one of the preset names, ignoring case. It is low-tech: the link between a collection and its games is hardcoded in the [script](./.bin/generate-custom-collections.sh), which also lists the file names for each collection. It only picks up files with a common ROM extension (`nes`, `sfc`, `gba`, `md`, `zip`, `chd` and so on, case-insensitive); the full list is `VALID_EXTENSIONS` in the script.
 
 ## Pause Overlays
 
