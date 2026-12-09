@@ -4,7 +4,7 @@ type: feature
 priority: High
 size: L
 created: 2026-10-27T18:30:37+08:00
-updated: 2026-12-09T15:40:00+08:00
+updated: 2026-12-09T22:49:09+08:00
 ---
 
 Clean up the Arc Stones theme, document it, make the repo public and ship its first release. Repo: https://github.com/lioneil/arc-stones-es-theme
@@ -23,7 +23,7 @@ As an ARC-S owner running Rocknix, I want a released Arc Stones theme with insta
 
 ### Acceptance Criteria
 
-1. [ ] **Given** the repo, **when** the XML check and `python3 dev/check-paths.py` run, **then** both pass (DEV-0004).
+1. [x] **Given** the repo, **when** the XML check and `python3 dev/check-paths.py` run, **then** both pass (DEV-0004, DEV-0007).
 2. [x] The README covers Rocknix install steps, the theme options, the supported collections, screenshots, and credits for third-party art and fonts; RetroPie users are pointed to Obsidian.
 3. [x] A `LICENSE` file exists: CC BY-NC-SA 4.0, with notes on trademarks and fonts.
 4. [x] The default carousel shows colour artwork (DEV-0003).
@@ -38,7 +38,7 @@ As an ARC-S owner running Rocknix, I want a released Arc Stones theme with insta
 
 ### Additional Information
 
-- Development preview: DEV-0002. Artwork carousel: DEV-0003. Release blockers: DEV-0004. Detailed and Video views: DEV-0005. Basic view: DEV-0006.
-- Grid view caption: when a game has no year, the year and genre fields under the selected title overlap ("UnknownUnknown"), because "Unknown" is wider than the space left for a year.
-- Should-fix items from the public-readiness review (not blocking): oversized images, unused files, missing shebangs, and credits for bundled sounds, video and icons.
+- Development preview: DEV-0002. Artwork carousel: DEV-0003. Release blockers: DEV-0004. Detailed and Video views: DEV-0005. Basic view: DEV-0006. Captions, sounds, unused and oversized files, and media credits: DEV-0007.
+- Shebangs: every script in `.bin/` and `dev/` has one.
+- ROM Hacks has no artwork yet; the owner will supply it.
 - Open questions: none.
