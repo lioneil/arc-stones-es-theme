@@ -1,0 +1,27 @@
+project:
+  key: DEV
+  name: arc-stones-es-theme-retropie
+root: docs/dev
+workflow:
+  columns:
+    - backlog
+    - todo
+    - in-progress
+    - review
+    - done
+    - archived
+  started:
+    - in-progress
+    - review
+  resolved:
+    - done
+    - archived
+  hidden:
+    - archived
+types:
+  - feature
+  - task
+  - bug
+  - epic
+local_kinds:
+  - progress
