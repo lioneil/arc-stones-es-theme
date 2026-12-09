@@ -183,7 +183,7 @@ The theme ships artwork for 30 game collections. In EmulationStation, go to _Men
 
 ### Automatic Custom Collections
 
-The theme comes with a low-tech script that fills the collections for you. It prompts for your ROMs and collections paths, and auto-detects the Rocknix defaults (`/storage/roms` and `/storage/.config/emulationstation/collections`).
+The theme comes with a low-tech script that fills the collections for you. It prompts for your ROMs and collections paths, and auto-detects the Rocknix defaults (`/roms` or `/storage/roms`, and `/storage/.config/emulationstation/collections`).
 
 From the theme folder (`/storage/.config/emulationstation/themes/arc-stones`), make the script executable:
 
@@ -217,7 +217,7 @@ The script writes `custom-<collection-name>.cfg` files to your EmulationStation 
 
 **How it works**
 
-The script reads your `roms` directory and regex-matches the file names it finds against a preset of known file names for each collection. It is low-tech: the link between a collection and its games is hardcoded in the [script](./.bin/generate-custom-collections.sh), which also lists the file names for each collection.
+The script reads your `roms` directory and regex-matches the file names it finds against a preset of known file names for each collection. It is low-tech: the link between a collection and its games is hardcoded in the [script](./.bin/generate-custom-collections.sh), which also lists the file names for each collection. It only picks up files with a common ROM extension (`nes`, `sfc`, `gba`, `md`, `zip`, `chd` and so on, case-insensitive); the full list is `VALID_EXTENSIONS` in the script.
 
 ## Pause Overlays
 
@@ -251,7 +251,7 @@ The theme offers a simple pause overlay in two colors, plus a Neo Geo one:
 The available overlays are `generic` and `neogeo`. The [assets/pause](./assets/pause/) directory holds them all.
 
 > [!WARNING]
-> The installer edits your RetroArch config (`/storage/.config/retroarch/retroarch.cfg` on Rocknix) and backs it up to `retroarch.cfg.bak` first.
+> The installer edits your RetroArch config (`/storage/.config/retroarch/retroarch.cfg` on Rocknix) and backs it up to `retroarch.cfg.bak` first. It stops with an error if that file does not exist. If your config is elsewhere, run the script with `RETROARCH_CONFIG_FILE=<path>` set; the overlays are installed next to that file.
 
 From the theme folder (`/storage/.config/emulationstation/themes/arc-stones`), make the script executable:
 
@@ -263,6 +263,12 @@ Install an overlay by name, for example `generic`:
 
 ```bash
 .bin/install-pause-overlay.sh generic
+```
+
+To install both overlays, use `all`; the last one installed (`neogeo`) becomes the active overlay:
+
+```bash
+.bin/install-pause-overlay.sh all
 ```
 
 The script writes the following to your RetroArch config (the path shown is for the `generic` overlay):
