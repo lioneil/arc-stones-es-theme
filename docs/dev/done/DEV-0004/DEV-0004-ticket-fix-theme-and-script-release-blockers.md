@@ -4,7 +4,8 @@ type: bug
 priority: High
 reporter: john-dionisio1
 created: 2026-12-09T15:30:34+08:00
-updated: 2026-12-09T15:51:48+08:00
+updated: 2026-12-09T17:27:55+08:00
+resolved: 2026-12-09T17:27:55+08:00
 ---
 
 ### Description

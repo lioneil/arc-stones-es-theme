@@ -4,7 +4,8 @@ type: feature
 priority: High
 reporter: john-dionisio1
 created: 2026-12-09T12:56:07+08:00
-updated: 2026-12-09T13:48:05+08:00
+updated: 2026-12-09T17:27:55+08:00
+resolved: 2026-12-09T17:27:55+08:00
 ---
 
 ### Goal

@@ -4,7 +4,8 @@ type: feature
 priority: Medium
 reporter: john-dionisio1
 created: 2026-12-09T13:54:54+08:00
-updated: 2026-12-09T14:13:55+08:00
+updated: 2026-12-09T17:27:55+08:00
+resolved: 2026-12-09T17:27:55+08:00
 ---
 
 ### Goal
