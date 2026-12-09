@@ -1,5 +1,6 @@
 scp.sh
 .DS_Store
+/docs/dev/**/progress/*
 /dev/.state/
 /dev/library/
 /dev/shots/
