@@ -1,11 +1,22 @@
+#!/usr/bin/env bash
 SELECTED_SYSTEM=$1
 THEME_NAME="arc-stones"
-PAUSE_OVERLAY_INSTALL_PATH="$HOME/.config/retroarch/overlays/pause"
 PAUSE_OVERLAY_PATH="./assets/pause"
 SELECTED_PAUSE_OVERLAY="$PAUSE_OVERLAY_PATH/$SELECTED_SYSTEM"
-SELECTED_RETROARCH_CONFIG="all"
-RETROARCH_CONFIG_FILE="/home/ark/.config/retroarch/retroarch.cfg"
 SUPPORTED_PAUSE_OVERLAYS="$(ls -1 $PAUSE_OVERLAY_PATH)"
+
+# The RetroArch config is the first one that exists of the Rocknix and the
+# per-user locations. Set RETROARCH_CONFIG_FILE to use a different file.
+if [[ -z $RETROARCH_CONFIG_FILE ]]; then
+    RETROARCH_CONFIG_FILE="/storage/.config/retroarch/retroarch.cfg"
+    for candidate in "/storage/.config/retroarch/retroarch.cfg" "$HOME/.config/retroarch/retroarch.cfg"; do
+        if [[ -f "$candidate" ]]; then
+            RETROARCH_CONFIG_FILE="$candidate"
+            break
+        fi
+    done
+fi
+PAUSE_OVERLAY_INSTALL_PATH="$(dirname "$RETROARCH_CONFIG_FILE")/overlays/pause"
 
 if [[ $SELECTED_SYSTEM == "" ]]; then
     echo "Please specify your desired Pause Overlay"
@@ -16,16 +27,20 @@ if [[ $SELECTED_SYSTEM == "" ]]; then
     echo ""
     echo "Sample usage:"
     echo " $0 generic"
+    echo ""
+    echo "Edits $RETROARCH_CONFIG_FILE (override with RETROARCH_CONFIG_FILE=<path>)."
+    echo "With all, every overlay is installed and the last one installed is the active overlay."
     exit
+fi
+
+if ! [[ -f "$RETROARCH_CONFIG_FILE" ]]; then
+    echo "ERROR: RetroArch config $RETROARCH_CONFIG_FILE does not exist" >&2
+    exit 1
 fi
 
 # ==============================================================================
 # Global Functions
 # ==============================================================================
-
-set_retroarch_config () {
-    RETROARCH_CONFIG_FILE="/home/ark/.config/retroarch/retroarch.cfg"
-}
 
 install_pause_overlay () {
     overlay=$1
@@ -55,8 +70,8 @@ install_pause_overlay () {
     # --------------------------------------------------------------------------
     # Modify retroarch.cfg to use the pause overlay
     # --------------------------------------------------------------------------
-    ACTIVE_PAUSE_OVERLAY_FILE="$PAUSE_OVERLAY_INSTALL_PATH/$SELECTED_SYSTEM/$THEME_NAME-$SELECTED_SYSTEM-pause-overlay.cfg"
-    cp $RETROARCH_CONFIG_FILE "${RETROARCH_CONFIG_FILE}.bak"
+    ACTIVE_PAUSE_OVERLAY_FILE="$PAUSE_OVERLAY_INSTALL_PATH/$overlay/$THEME_NAME-$overlay-pause-overlay.cfg"
+    cp "$RETROARCH_CONFIG_FILE" "${RETROARCH_CONFIG_FILE}.bak"
     echo "Replacing values in $RETROARCH_CONFIG_FILE"
     echo "input_overlay_enable = true"
     sed -i "/input_overlay_enable/s/=.*/= true/" $RETROARCH_CONFIG_FILE
@@ -85,7 +100,6 @@ install_pause_overlay () {
 # ==============================================================================
 
 if [[ $SELECTED_SYSTEM == "all" ]]; then
-    set_retroarch_config "all"
     echo "Installing all Pause Overlays"
 
     for overlay in $SUPPORTED_PAUSE_OVERLAYS; do
@@ -95,15 +109,8 @@ if [[ $SELECTED_SYSTEM == "all" ]]; then
     exit
 fi
 
-if [[ $SELECTED_SYSTEM == "generic" ]]; then
-    set_retroarch_config "all"
-    install_pause_overlay $SELECTED_SYSTEM
-    exit
-fi
-
 # ==============================================================================
 # Install Specific Pause Overlays
 # ==============================================================================
 
-set_retroarch_config $SELECTED_SYSTEM
 install_pause_overlay $SELECTED_SYSTEM
