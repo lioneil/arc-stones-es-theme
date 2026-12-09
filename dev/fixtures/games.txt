@@ -1,0 +1,34 @@
+# system|file|title|collection
+arcade|sf2.zip|Street Fighter II|streetfighter
+arcade|sfa3.zip|Street Fighter Alpha 3|streetfighter
+arcade|kof98.zip|The King of Fighters '98|kof
+arcade|dstlk.zip|Darkstalkers|darkstalkers
+arcade|ffight.zip|Final Fight|finalfight
+arcade|jojo.zip|JoJo's Bizarre Adventure|jojo
+arcade|mvsc.zip|Marvel vs. Capcom|marvelvscapcom
+arcade|pwrinst2.zip|Power Instinct 2|powerinstinct
+arcade|sfiii3an.zip|Street Fighter III 3rd Strike (hack)|romhacks
+arcade|tmnt.zip|Teenage Mutant Ninja Turtles|tmnt
+arcade|cvs2.zip|Capcom vs. SNK 2|capcomvssnk
+arcade|ddragon.zip|Double Dragon|beatemup
+arcade|sf2koryu.zip|Street Fighter II Koryu|bootlegs
+arcade|pacman.zip|Pac-Man|
+neogeo|mslug.zip|Metal Slug|metalslug
+neogeo|aof.zip|Art of Fighting|artoffighting
+neogeo|fatfury1.zip|Fatal Fury|fatalfury
+neogeo|samsho.zip|Samurai Shodown|samuraishodown
+snes|Contra III The Alien Wars.sfc|Contra III: The Alien Wars|contra
+snes|Mega Man X.sfc|Mega Man X|megamanx
+snes|Super Metroid.sfc|Super Metroid|metroid
+snes|Super Mario World.sfc|Super Mario World|supermario
+snes|Earthworm Jim.sfc|Earthworm Jim|earthwormjim
+snes|Asterix.sfc|Asterix|asterix
+snes|The Legend of Zelda A Link to the Past.sfc|The Legend of Zelda: A Link to the Past|zelda
+megadrive|Sonic the Hedgehog.md|Sonic the Hedgehog|sonic
+megadrive|Sonic and Knuckles.md|Sonic & Knuckles|sonic
+megadrive|Streets of Rage 2.md|Streets of Rage 2|streetsofrage
+nes|Contra.nes|Contra|contra
+nes|Super Mario Bros.nes|Super Mario Bros.|supermario
+gb|Tetris.gb|Tetris|
+gba|Pokemon Emerald.gba|Pokemon Emerald|pokemon
+psx|Mega Man X4.bin|Mega Man X4|megamanx
