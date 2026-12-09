@@ -2,7 +2,6 @@
   <formatVersion>7</formatVersion>
   <variables>
     <!-- Images -->
-    <themeWhiteBackground>./assets/backgrounds/white.png</themeWhiteBackground>
     <themeTransparentGradient>./assets/backgrounds/transparent-gradient.png</themeTransparentGradient>
 
     <!-- Font family and sizes -->
