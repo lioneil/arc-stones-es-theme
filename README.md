@@ -354,7 +354,7 @@ Arc Stones is based on [Obsidian](https://github.com/lioneil/obsidian-es-theme-r
 
 - Menu icons (`assets/icons/*.png` except `Games.png` and `brightness.png`), the gamepad, gun and wheel icons, and the scroll sound are from Batocera's [Carbon theme](https://github.com/fabricecaruso/es-theme-carbon) by fabricecaruso.
 - The static video (`assets/video/static.mp4`) is from [art-book](https://github.com/anthonycaccese/es-theme-art-book) by anthonycaccese.
-- The battery icons, `wifi.svg`, `planemode.svg`, `Games.png`, `brightness.png` and the back, launch and select sounds are of unknown origin. If you made one of them, open an issue and it will be credited.
+- The battery icons, `wifi.svg`, `planemode.svg`, `Games.png`, `brightness.png` and the back, launch and select sounds are of unknown origin.
 
 **Fonts**
 
