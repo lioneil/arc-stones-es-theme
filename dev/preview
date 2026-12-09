@@ -20,6 +20,7 @@ usage() {
 check_tools() {
   command -v docker >/dev/null 2>&1 || die "docker not found; install Docker to use the preview"
   command -v Xephyr >/dev/null 2>&1 || die "Xephyr not found; install the xserver-xephyr package"
+  [ -n "${DISPLAY:-}" ] || die "no X display; run the preview from a desktop session"
   docker info >/dev/null 2>&1 || die "cannot reach the Docker daemon as $(id -un); start Docker or add yourself to the docker group"
 }
 
@@ -32,14 +33,12 @@ build() {
 
 xephyr_pid=""
 watcher_pid=""
-display_file="$REPO/dev/.state/display"
 
 cleanup() {
   trap - EXIT INT TERM
   [ -n "$watcher_pid" ] && kill "$watcher_pid" 2>/dev/null || true
   docker stop -t 2 "$NAME" >/dev/null 2>&1 || true
   [ -n "$xephyr_pid" ] && kill "$xephyr_pid" 2>/dev/null || true
-  rm -f "$display_file"
 }
 
 run() {
@@ -54,13 +53,15 @@ run() {
     [ "$n" -le 99 ] || die "no free X display between :10 and :99"
   done
 
-  Xephyr ":$n" -screen 640x480 -title "Arc Stones preview" -no-host-grab >/dev/null 2>&1 &
+  mkdir -p "$REPO/dev/.state"
+  Xephyr ":$n" -screen 640x480 -title "Arc Stones preview" -no-host-grab >"$REPO/dev/.state/xephyr.log" 2>&1 &
   xephyr_pid=$!
+  trap cleanup EXIT
+  trap 'exit 130' INT TERM
   local waited=0
   while [ ! -e "/tmp/.X11-unix/X$n" ]; do
     if [ "$waited" -ge 50 ] || ! kill -0 "$xephyr_pid" 2>/dev/null; then
-      kill "$xephyr_pid" 2>/dev/null || true
-      die "Xephyr did not start on :$n"
+      die "Xephyr did not start on :$n; see dev/.state/xephyr.log"
     fi
     sleep 0.1
     waited=$((waited + 1))
@@ -78,10 +79,6 @@ run() {
     mkdir -p "$REPO/dev/.state/.config/emulationstation/collections"
     mounts+=(-v "$REPO/dev/library/collections:/storage/.config/emulationstation/collections")
   fi
-  echo "$n" > "$display_file"
-
-  trap cleanup EXIT
-  trap 'exit 130' INT TERM
 
   (
     while kill -0 "$xephyr_pid" 2>/dev/null; do
@@ -117,7 +114,10 @@ is_running() {
 shot() {
   is_running || die "no preview is running; start one with dev/preview"
   local name="${1:-$(date +%Y%m%d-%H%M%S)}"
-  docker exec "$NAME" import -display ":$(cat "$display_file")" -window root "/shots/$name.png"
+  case "$name" in
+    */*) die "shot name cannot contain /" ;;
+  esac
+  docker exec "$NAME" import -window root "/shots/$name.png"
   echo "saved dev/shots/$name.png"
 }
 

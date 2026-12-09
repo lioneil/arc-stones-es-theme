@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libegl1-mesa-dev libgl1-mesa-dev libboost-all-dev libvlc-dev \
     libvlccore-dev libpugixml-dev gettext \
  && rm -rf /var/lib/apt/lists/*
-# The pinned commit is on no branch of the upstream repo, so master does not contain it; fetch it by hash.
+# Fetch by hash so a pin on no branch still builds.
 RUN git init /src \
  && git -C /src remote add origin https://github.com/ROCKNIX/emulationstation-next \
  && git -C /src fetch --depth 1 origin "$ES_COMMIT" \

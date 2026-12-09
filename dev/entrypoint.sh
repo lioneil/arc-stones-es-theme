@@ -25,6 +25,7 @@ while true; do
     break
   fi
   echo "ES exited, restarting with the current theme files"
+  sleep 1
 done
 
 kill "$tail_pid" 2>/dev/null || true

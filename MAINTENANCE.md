@@ -18,7 +18,7 @@ From the repo root, open the preview. The first run builds the Docker image, whi
 dev/preview
 ```
 
-Build or rebuild the image without opening a window:
+Build or rebuild the image without opening a window. A change to `dev/Dockerfile` or `ES_RENDERER` needs this command to take effect:
 
 ```bash
 dev/preview build
@@ -55,7 +55,7 @@ Keyboard map:
 | Tab | Select |
 | Page Up and Page Down | Shoulder buttons |
 
-State lives in `dev/.state`, screenshots in `dev/shots` and an optional real library in `dev/library`. All three are gitignored.
+`dev/.state` holds the state, `dev/shots` holds the screenshots and `dev/library` holds an optional real library. All three are gitignored.
 
 ### Using your own library
 
@@ -103,6 +103,14 @@ python3 .github/scripts/check-paths.py
 ```
 
 The first command prints nothing when every XML file is well-formed. The second reports every file referenced from the XML that is missing on disk and exits non-zero if any are. Paths that contain an unresolved `${...}` variable are listed as skipped and do not fail the check.
+
+The preview's seed script has its own test. Run it from the repo root:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/dev:/opt/preview:ro" --entrypoint /opt/preview/tests/seed-test.sh arc-stones-preview:9b65ae0
+```
+
+It prints `PASS` when every check holds.
 
 ## Monthly upkeep
 
