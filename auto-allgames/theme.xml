@@ -2,6 +2,12 @@
   <formatVersion>7</formatVersion>
   <include>./../theme.xml</include>
 
+  <view name="system">
+    <image name="lineart" extra="true">
+      <color>FFFFFFFF</color>
+    </image>
+  </view>
+
   <view name="grid">
     <text name="md_name">
       <pos>0.015 0.8725</pos>

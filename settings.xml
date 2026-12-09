@@ -21,10 +21,9 @@
   </subset>
 
   <!-- carousel settings -->
-  <subset name="carousel.style" displayName="System Carousel Style">
-    <include name="simple" displayName="Logos only">./settings/carousel/simple.xml</include>
-    <include name="lineart" displayName="Logos and Lineart">./settings/carousel/lineart.xml</include>
+  <subset name="carousel.style" default="artwork" displayName="System Carousel Style">
     <include name="artwork" displayName="Logos and Artwork">./settings/carousel/artwork.xml</include>
+    <include name="simple" displayName="Logos only">./settings/carousel/simple.xml</include>
   </subset>
 
   <!-- metadata settings -->
